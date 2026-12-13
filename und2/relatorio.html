@@ -1,0 +1,2375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Asciidoctor 2.0.23">
+<title>Untitled</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700">
+<style>
+/*! Asciidoctor default stylesheet | MIT License | https://asciidoctor.org */
+/* Uncomment the following line when using as a custom stylesheet */
+/* @import "https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700"; */
+html{font-family:sans-serif;-webkit-text-size-adjust:100%}
+a{background:none}
+a:focus{outline:thin dotted}
+a:active,a:hover{outline:0}
+h1{font-size:2em;margin:.67em 0}
+b,strong{font-weight:bold}
+abbr{font-size:.9em}
+abbr[title]{cursor:help;border-bottom:1px dotted #dddddf;text-decoration:none}
+dfn{font-style:italic}
+hr{height:0}
+mark{background:#ff0;color:#000}
+code,kbd,pre,samp{font-family:monospace;font-size:1em}
+pre{white-space:pre-wrap}
+q{quotes:"\201C" "\201D" "\2018" "\2019"}
+small{font-size:80%}
+sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}
+sup{top:-.5em}
+sub{bottom:-.25em}
+img{border:0}
+svg:not(:root){overflow:hidden}
+figure{margin:0}
+audio,video{display:inline-block}
+audio:not([controls]){display:none;height:0}
+fieldset{border:1px solid silver;margin:0 2px;padding:.35em .625em .75em}
+legend{border:0;padding:0}
+button,input,select,textarea{font-family:inherit;font-size:100%;margin:0}
+button,input{line-height:normal}
+button,select{text-transform:none}
+button,html input[type=button],input[type=reset],input[type=submit]{-webkit-appearance:button;cursor:pointer}
+button[disabled],html input[disabled]{cursor:default}
+input[type=checkbox],input[type=radio]{padding:0}
+button::-moz-focus-inner,input::-moz-focus-inner{border:0;padding:0}
+textarea{overflow:auto;vertical-align:top}
+table{border-collapse:collapse;border-spacing:0}
+*,::before,::after{box-sizing:border-box}
+html,body{font-size:100%}
+body{background:#fff;color:rgba(0,0,0,.8);padding:0;margin:0;font-family:"Noto Serif","DejaVu Serif",serif;line-height:1;position:relative;cursor:auto;-moz-tab-size:4;-o-tab-size:4;tab-size:4;word-wrap:anywhere;-moz-osx-font-smoothing:grayscale;-webkit-font-smoothing:antialiased}
+a:hover{cursor:pointer}
+img,object,embed{max-width:100%;height:auto}
+object,embed{height:100%}
+img{-ms-interpolation-mode:bicubic}
+.left{float:left!important}
+.right{float:right!important}
+.text-left{text-align:left!important}
+.text-right{text-align:right!important}
+.text-center{text-align:center!important}
+.text-justify{text-align:justify!important}
+.hide{display:none}
+img,object,svg{display:inline-block;vertical-align:middle}
+textarea{height:auto;min-height:50px}
+select{width:100%}
+.subheader,.admonitionblock td.content>.title,.audioblock>.title,.exampleblock>.title,.imageblock>.title,.listingblock>.title,.literalblock>.title,.stemblock>.title,.openblock>.title,.paragraph>.title,.quoteblock>.title,table.tableblock>.title,.verseblock>.title,.videoblock>.title,.dlist>.title,.olist>.title,.ulist>.title,.qlist>.title,.hdlist>.title{line-height:1.45;color:#7a2518;font-weight:400;margin-top:0;margin-bottom:.25em}
+div,dl,dt,dd,ul,ol,li,h1,h2,h3,#toctitle,.sidebarblock>.content>.title,h4,h5,h6,pre,form,p,blockquote,th,td{margin:0;padding:0}
+a{color:#2156a5;text-decoration:underline;line-height:inherit}
+a:hover,a:focus{color:#1d4b8f}
+a img{border:0}
+p{line-height:1.6;margin-bottom:1.25em;text-rendering:optimizeLegibility}
+p aside{font-size:.875em;line-height:1.35;font-style:italic}
+h1,h2,h3,#toctitle,.sidebarblock>.content>.title,h4,h5,h6{font-family:"Open Sans","DejaVu Sans",sans-serif;font-weight:300;font-style:normal;color:#ba3925;text-rendering:optimizeLegibility;margin-top:1em;margin-bottom:.5em;line-height:1.0125em}
+h1 small,h2 small,h3 small,#toctitle small,.sidebarblock>.content>.title small,h4 small,h5 small,h6 small{font-size:60%;color:#e99b8f;line-height:0}
+h1{font-size:2.125em}
+h2{font-size:1.6875em}
+h3,#toctitle,.sidebarblock>.content>.title{font-size:1.375em}
+h4,h5{font-size:1.125em}
+h6{font-size:1em}
+hr{border:solid #dddddf;border-width:1px 0 0;clear:both;margin:1.25em 0 1.1875em}
+em,i{font-style:italic;line-height:inherit}
+strong,b{font-weight:bold;line-height:inherit}
+small{font-size:60%;line-height:inherit}
+code{font-family:"Droid Sans Mono","DejaVu Sans Mono",monospace;font-weight:400;color:rgba(0,0,0,.9)}
+ul,ol,dl{line-height:1.6;margin-bottom:1.25em;list-style-position:outside;font-family:inherit}
+ul,ol{margin-left:1.5em}
+ul li ul,ul li ol{margin-left:1.25em;margin-bottom:0}
+ul.circle{list-style-type:circle}
+ul.disc{list-style-type:disc}
+ul.square{list-style-type:square}
+ul.circle ul:not([class]),ul.disc ul:not([class]),ul.square ul:not([class]){list-style:inherit}
+ol li ul,ol li ol{margin-left:1.25em;margin-bottom:0}
+dl dt{margin-bottom:.3125em;font-weight:bold}
+dl dd{margin-bottom:1.25em}
+blockquote{margin:0 0 1.25em;padding:.5625em 1.25em 0 1.1875em;border-left:1px solid #ddd}
+blockquote,blockquote p{line-height:1.6;color:rgba(0,0,0,.85)}
+@media screen and (min-width:768px){h1,h2,h3,#toctitle,.sidebarblock>.content>.title,h4,h5,h6{line-height:1.2}
+h1{font-size:2.75em}
+h2{font-size:2.3125em}
+h3,#toctitle,.sidebarblock>.content>.title{font-size:1.6875em}
+h4{font-size:1.4375em}}
+table{background:#fff;margin-bottom:1.25em;border:1px solid #dedede;word-wrap:normal}
+table thead,table tfoot{background:#f7f8f7}
+table thead tr th,table thead tr td,table tfoot tr th,table tfoot tr td{padding:.5em .625em .625em;font-size:inherit;color:rgba(0,0,0,.8);text-align:left}
+table tr th,table tr td{padding:.5625em .625em;font-size:inherit;color:rgba(0,0,0,.8)}
+table tr.even,table tr.alt{background:#f8f8f7}
+table thead tr th,table tfoot tr th,table tbody tr td,table tr td,table tfoot tr td{line-height:1.6}
+h1,h2,h3,#toctitle,.sidebarblock>.content>.title,h4,h5,h6{line-height:1.2;word-spacing:-.05em}
+h1 strong,h2 strong,h3 strong,#toctitle strong,.sidebarblock>.content>.title strong,h4 strong,h5 strong,h6 strong{font-weight:400}
+.center{margin-left:auto;margin-right:auto}
+.stretch{width:100%}
+.clearfix::before,.clearfix::after,.float-group::before,.float-group::after{content:" ";display:table}
+.clearfix::after,.float-group::after{clear:both}
+:not(pre).nobreak{word-wrap:normal}
+:not(pre).nowrap{white-space:nowrap}
+:not(pre).pre-wrap{white-space:pre-wrap}
+:not(pre):not([class^=L])>code{font-size:.9375em;font-style:normal!important;letter-spacing:0;padding:.1em .5ex;word-spacing:-.15em;background:#f7f7f8;border-radius:4px;line-height:1.45;text-rendering:optimizeSpeed}
+pre{color:rgba(0,0,0,.9);font-family:"Droid Sans Mono","DejaVu Sans Mono",monospace;line-height:1.45;text-rendering:optimizeSpeed}
+pre code,pre pre{color:inherit;font-size:inherit;line-height:inherit}
+pre>code{display:block}
+pre.nowrap,pre.nowrap pre{white-space:pre;word-wrap:normal}
+em em{font-style:normal}
+strong strong{font-weight:400}
+.keyseq{color:rgba(51,51,51,.8)}
+kbd{font-family:"Droid Sans Mono","DejaVu Sans Mono",monospace;display:inline-block;color:rgba(0,0,0,.8);font-size:.65em;line-height:1.45;background:#f7f7f7;border:1px solid #ccc;border-radius:3px;box-shadow:0 1px 0 rgba(0,0,0,.2),inset 0 0 0 .1em #fff;margin:0 .15em;padding:.2em .5em;vertical-align:middle;position:relative;top:-.1em;white-space:nowrap}
+.keyseq kbd:first-child{margin-left:0}
+.keyseq kbd:last-child{margin-right:0}
+.menuseq,.menuref{color:#000}
+.menuseq b:not(.caret),.menuref{font-weight:inherit}
+.menuseq{word-spacing:-.02em}
+.menuseq b.caret{font-size:1.25em;line-height:.8}
+.menuseq i.caret{font-weight:bold;text-align:center;width:.45em}
+b.button::before,b.button::after{position:relative;top:-1px;font-weight:400}
+b.button::before{content:"[";padding:0 3px 0 2px}
+b.button::after{content:"]";padding:0 2px 0 3px}
+p a>code:hover{color:rgba(0,0,0,.9)}
+#header,#content,#footnotes,#footer{width:100%;margin:0 auto;max-width:62.5em;*zoom:1;position:relative;padding-left:.9375em;padding-right:.9375em}
+#header::before,#header::after,#content::before,#content::after,#footnotes::before,#footnotes::after,#footer::before,#footer::after{content:" ";display:table}
+#header::after,#content::after,#footnotes::after,#footer::after{clear:both}
+#content{margin-top:1.25em}
+#content::before{content:none}
+#header>h1:first-child{color:rgba(0,0,0,.85);margin-top:2.25rem;margin-bottom:0}
+#header>h1:first-child+#toc{margin-top:8px;border-top:1px solid #dddddf}
+#header>h1:only-child{border-bottom:1px solid #dddddf;padding-bottom:8px}
+#header .details{border-bottom:1px solid #dddddf;line-height:1.45;padding-top:.25em;padding-bottom:.25em;padding-left:.25em;color:rgba(0,0,0,.6);display:flex;flex-flow:row wrap}
+#header .details span:first-child{margin-left:-.125em}
+#header .details span.email a{color:rgba(0,0,0,.85)}
+#header .details br{display:none}
+#header .details br+span::before{content:"\00a0\2013\00a0"}
+#header .details br+span.author::before{content:"\00a0\22c5\00a0";color:rgba(0,0,0,.85)}
+#header .details br+span#revremark::before{content:"\00a0|\00a0"}
+#header #revnumber{text-transform:capitalize}
+#header #revnumber::after{content:"\00a0"}
+#content>h1:first-child:not([class]){color:rgba(0,0,0,.85);border-bottom:1px solid #dddddf;padding-bottom:8px;margin-top:0;padding-top:1rem;margin-bottom:1.25rem}
+#toc{border-bottom:1px solid #e7e7e9;padding-bottom:.5em}
+#toc>ul{margin-left:.125em}
+#toc ul.sectlevel0>li>a{font-style:italic}
+#toc ul.sectlevel0 ul.sectlevel1{margin:.5em 0}
+#toc ul{font-family:"Open Sans","DejaVu Sans",sans-serif;list-style-type:none}
+#toc li{line-height:1.3334;margin-top:.3334em}
+#toc a{text-decoration:none}
+#toc a:active{text-decoration:underline}
+#toctitle{color:#7a2518;font-size:1.2em}
+@media screen and (min-width:768px){#toctitle{font-size:1.375em}
+body.toc2{padding-left:15em;padding-right:0}
+body.toc2 #header>h1:nth-last-child(2){border-bottom:1px solid #dddddf;padding-bottom:8px}
+#toc.toc2{margin-top:0!important;background:#f8f8f7;position:fixed;width:15em;left:0;top:0;border-right:1px solid #e7e7e9;border-top-width:0!important;border-bottom-width:0!important;z-index:1000;padding:1.25em 1em;height:100%;overflow:auto}
+#toc.toc2 #toctitle{margin-top:0;margin-bottom:.8rem;font-size:1.2em}
+#toc.toc2>ul{font-size:.9em;margin-bottom:0}
+#toc.toc2 ul ul{margin-left:0;padding-left:1em}
+#toc.toc2 ul.sectlevel0 ul.sectlevel1{padding-left:0;margin-top:.5em;margin-bottom:.5em}
+body.toc2.toc-right{padding-left:0;padding-right:15em}
+body.toc2.toc-right #toc.toc2{border-right-width:0;border-left:1px solid #e7e7e9;left:auto;right:0}}
+@media screen and (min-width:1280px){body.toc2{padding-left:20em;padding-right:0}
+#toc.toc2{width:20em}
+#toc.toc2 #toctitle{font-size:1.375em}
+#toc.toc2>ul{font-size:.95em}
+#toc.toc2 ul ul{padding-left:1.25em}
+body.toc2.toc-right{padding-left:0;padding-right:20em}}
+#content #toc{border:1px solid #e0e0dc;margin-bottom:1.25em;padding:1.25em;background:#f8f8f7;border-radius:4px}
+#content #toc>:first-child{margin-top:0}
+#content #toc>:last-child{margin-bottom:0}
+#footer{max-width:none;background:rgba(0,0,0,.8);padding:1.25em}
+#footer-text{color:hsla(0,0%,100%,.8);line-height:1.44}
+#content{margin-bottom:.625em}
+.sect1{padding-bottom:.625em}
+@media screen and (min-width:768px){#content{margin-bottom:1.25em}
+.sect1{padding-bottom:1.25em}}
+.sect1:last-child{padding-bottom:0}
+.sect1+.sect1{border-top:1px solid #e7e7e9}
+#content h1>a.anchor,h2>a.anchor,h3>a.anchor,#toctitle>a.anchor,.sidebarblock>.content>.title>a.anchor,h4>a.anchor,h5>a.anchor,h6>a.anchor{position:absolute;z-index:1001;width:1.5ex;margin-left:-1.5ex;display:block;text-decoration:none!important;visibility:hidden;text-align:center;font-weight:400}
+#content h1>a.anchor::before,h2>a.anchor::before,h3>a.anchor::before,#toctitle>a.anchor::before,.sidebarblock>.content>.title>a.anchor::before,h4>a.anchor::before,h5>a.anchor::before,h6>a.anchor::before{content:"\00A7";font-size:.85em;display:block;padding-top:.1em}
+#content h1:hover>a.anchor,#content h1>a.anchor:hover,h2:hover>a.anchor,h2>a.anchor:hover,h3:hover>a.anchor,#toctitle:hover>a.anchor,.sidebarblock>.content>.title:hover>a.anchor,h3>a.anchor:hover,#toctitle>a.anchor:hover,.sidebarblock>.content>.title>a.anchor:hover,h4:hover>a.anchor,h4>a.anchor:hover,h5:hover>a.anchor,h5>a.anchor:hover,h6:hover>a.anchor,h6>a.anchor:hover{visibility:visible}
+#content h1>a.link,h2>a.link,h3>a.link,#toctitle>a.link,.sidebarblock>.content>.title>a.link,h4>a.link,h5>a.link,h6>a.link{color:#ba3925;text-decoration:none}
+#content h1>a.link:hover,h2>a.link:hover,h3>a.link:hover,#toctitle>a.link:hover,.sidebarblock>.content>.title>a.link:hover,h4>a.link:hover,h5>a.link:hover,h6>a.link:hover{color:#a53221}
+details,.audioblock,.imageblock,.literalblock,.listingblock,.stemblock,.videoblock{margin-bottom:1.25em}
+details{margin-left:1.25rem}
+details>summary{cursor:pointer;display:block;position:relative;line-height:1.6;margin-bottom:.625rem;outline:none;-webkit-tap-highlight-color:transparent}
+details>summary::-webkit-details-marker{display:none}
+details>summary::before{content:"";border:solid transparent;border-left:solid;border-width:.3em 0 .3em .5em;position:absolute;top:.5em;left:-1.25rem;transform:translateX(15%)}
+details[open]>summary::before{border:solid transparent;border-top:solid;border-width:.5em .3em 0;transform:translateY(15%)}
+details>summary::after{content:"";width:1.25rem;height:1em;position:absolute;top:.3em;left:-1.25rem}
+.admonitionblock td.content>.title,.audioblock>.title,.exampleblock>.title,.imageblock>.title,.listingblock>.title,.literalblock>.title,.stemblock>.title,.openblock>.title,.paragraph>.title,.quoteblock>.title,table.tableblock>.title,.verseblock>.title,.videoblock>.title,.dlist>.title,.olist>.title,.ulist>.title,.qlist>.title,.hdlist>.title{text-rendering:optimizeLegibility;text-align:left;font-family:"Noto Serif","DejaVu Serif",serif;font-size:1rem;font-style:italic}
+table.tableblock.fit-content>caption.title{white-space:nowrap;width:0}
+.paragraph.lead>p,#preamble>.sectionbody>[class=paragraph]:first-of-type p{font-size:1.21875em;line-height:1.6;color:rgba(0,0,0,.85)}
+.admonitionblock>table{border-collapse:separate;border:0;background:none;width:100%}
+.admonitionblock>table td.icon{text-align:center;width:80px}
+.admonitionblock>table td.icon img{max-width:none}
+.admonitionblock>table td.icon .title{font-weight:bold;font-family:"Open Sans","DejaVu Sans",sans-serif;text-transform:uppercase}
+.admonitionblock>table td.content{padding-left:1.125em;padding-right:1.25em;border-left:1px solid #dddddf;color:rgba(0,0,0,.6);word-wrap:anywhere}
+.admonitionblock>table td.content>:last-child>:last-child{margin-bottom:0}
+.exampleblock>.content{border:1px solid #e6e6e6;margin-bottom:1.25em;padding:1.25em;background:#fff;border-radius:4px}
+.sidebarblock{border:1px solid #dbdbd6;margin-bottom:1.25em;padding:1.25em;background:#f3f3f2;border-radius:4px}
+.sidebarblock>.content>.title{color:#7a2518;margin-top:0;text-align:center}
+.exampleblock>.content>:first-child,.sidebarblock>.content>:first-child{margin-top:0}
+.exampleblock>.content>:last-child,.exampleblock>.content>:last-child>:last-child,.exampleblock>.content .olist>ol>li:last-child>:last-child,.exampleblock>.content .ulist>ul>li:last-child>:last-child,.exampleblock>.content .qlist>ol>li:last-child>:last-child,.sidebarblock>.content>:last-child,.sidebarblock>.content>:last-child>:last-child,.sidebarblock>.content .olist>ol>li:last-child>:last-child,.sidebarblock>.content .ulist>ul>li:last-child>:last-child,.sidebarblock>.content .qlist>ol>li:last-child>:last-child{margin-bottom:0}
+.literalblock pre,.listingblock>.content>pre{border-radius:4px;overflow-x:auto;padding:1em;font-size:.8125em}
+@media screen and (min-width:768px){.literalblock pre,.listingblock>.content>pre{font-size:.90625em}}
+@media screen and (min-width:1280px){.literalblock pre,.listingblock>.content>pre{font-size:1em}}
+.literalblock pre,.listingblock>.content>pre:not(.highlight),.listingblock>.content>pre[class=highlight],.listingblock>.content>pre[class^="highlight "]{background:#f7f7f8}
+.literalblock.output pre{color:#f7f7f8;background:rgba(0,0,0,.9)}
+.listingblock>.content{position:relative}
+.listingblock code[data-lang]::before{display:none;content:attr(data-lang);position:absolute;font-size:.75em;top:.425rem;right:.5rem;line-height:1;text-transform:uppercase;color:inherit;opacity:.5}
+.listingblock:hover code[data-lang]::before{display:block}
+.listingblock.terminal pre .command::before{content:attr(data-prompt);padding-right:.5em;color:inherit;opacity:.5}
+.listingblock.terminal pre .command:not([data-prompt])::before{content:"$"}
+.listingblock pre.highlightjs{padding:0}
+.listingblock pre.highlightjs>code{padding:1em;border-radius:4px}
+.listingblock pre.prettyprint{border-width:0}
+.prettyprint{background:#f7f7f8}
+pre.prettyprint .linenums{line-height:1.45;margin-left:2em}
+pre.prettyprint li{background:none;list-style-type:inherit;padding-left:0}
+pre.prettyprint li code[data-lang]::before{opacity:1}
+pre.prettyprint li:not(:first-child) code[data-lang]::before{display:none}
+table.linenotable{border-collapse:separate;border:0;margin-bottom:0;background:none}
+table.linenotable td[class]{color:inherit;vertical-align:top;padding:0;line-height:inherit;white-space:normal}
+table.linenotable td.code{padding-left:.75em}
+table.linenotable td.linenos,pre.pygments .linenos{border-right:1px solid;opacity:.35;padding-right:.5em;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none}
+pre.pygments span.linenos{display:inline-block;margin-right:.75em}
+.quoteblock{margin:0 1em 1.25em 1.5em;display:table}
+.quoteblock:not(.excerpt)>.title{margin-left:-1.5em;margin-bottom:.75em}
+.quoteblock blockquote,.quoteblock p{color:rgba(0,0,0,.85);font-size:1.15rem;line-height:1.75;word-spacing:.1em;letter-spacing:0;font-style:italic;text-align:justify}
+.quoteblock blockquote{margin:0;padding:0;border:0}
+.quoteblock blockquote::before{content:"\201c";float:left;font-size:2.75em;font-weight:bold;line-height:.6em;margin-left:-.6em;color:#7a2518;text-shadow:0 1px 2px rgba(0,0,0,.1)}
+.quoteblock blockquote>.paragraph:last-child p{margin-bottom:0}
+.quoteblock .attribution{margin-top:.75em;margin-right:.5ex;text-align:right}
+.verseblock{margin:0 1em 1.25em}
+.verseblock pre{font-family:"Open Sans","DejaVu Sans",sans-serif;font-size:1.15rem;color:rgba(0,0,0,.85);font-weight:300;text-rendering:optimizeLegibility}
+.verseblock pre strong{font-weight:400}
+.verseblock .attribution{margin-top:1.25rem;margin-left:.5ex}
+.quoteblock .attribution,.verseblock .attribution{font-size:.9375em;line-height:1.45;font-style:italic}
+.quoteblock .attribution br,.verseblock .attribution br{display:none}
+.quoteblock .attribution cite,.verseblock .attribution cite{display:block;letter-spacing:-.025em;color:rgba(0,0,0,.6)}
+.quoteblock.abstract blockquote::before,.quoteblock.excerpt blockquote::before,.quoteblock .quoteblock blockquote::before{display:none}
+.quoteblock.abstract blockquote,.quoteblock.abstract p,.quoteblock.excerpt blockquote,.quoteblock.excerpt p,.quoteblock .quoteblock blockquote,.quoteblock .quoteblock p{line-height:1.6;word-spacing:0}
+.quoteblock.abstract{margin:0 1em 1.25em;display:block}
+.quoteblock.abstract>.title{margin:0 0 .375em;font-size:1.15em;text-align:center}
+.quoteblock.excerpt>blockquote,.quoteblock .quoteblock{padding:0 0 .25em 1em;border-left:.25em solid #dddddf}
+.quoteblock.excerpt,.quoteblock .quoteblock{margin-left:0}
+.quoteblock.excerpt blockquote,.quoteblock.excerpt p,.quoteblock .quoteblock blockquote,.quoteblock .quoteblock p{color:inherit;font-size:1.0625rem}
+.quoteblock.excerpt .attribution,.quoteblock .quoteblock .attribution{color:inherit;font-size:.85rem;text-align:left;margin-right:0}
+p.tableblock:last-child{margin-bottom:0}
+td.tableblock>.content{margin-bottom:1.25em;word-wrap:anywhere}
+td.tableblock>.content>:last-child{margin-bottom:-1.25em}
+table.tableblock,th.tableblock,td.tableblock{border:0 solid #dedede}
+table.grid-all>*>tr>*{border-width:1px}
+table.grid-cols>*>tr>*{border-width:0 1px}
+table.grid-rows>*>tr>*{border-width:1px 0}
+table.frame-all{border-width:1px}
+table.frame-ends{border-width:1px 0}
+table.frame-sides{border-width:0 1px}
+table.frame-none>colgroup+*>:first-child>*,table.frame-sides>colgroup+*>:first-child>*{border-top-width:0}
+table.frame-none>:last-child>:last-child>*,table.frame-sides>:last-child>:last-child>*{border-bottom-width:0}
+table.frame-none>*>tr>:first-child,table.frame-ends>*>tr>:first-child{border-left-width:0}
+table.frame-none>*>tr>:last-child,table.frame-ends>*>tr>:last-child{border-right-width:0}
+table.stripes-all>*>tr,table.stripes-odd>*>tr:nth-of-type(odd),table.stripes-even>*>tr:nth-of-type(even),table.stripes-hover>*>tr:hover{background:#f8f8f7}
+th.halign-left,td.halign-left{text-align:left}
+th.halign-right,td.halign-right{text-align:right}
+th.halign-center,td.halign-center{text-align:center}
+th.valign-top,td.valign-top{vertical-align:top}
+th.valign-bottom,td.valign-bottom{vertical-align:bottom}
+th.valign-middle,td.valign-middle{vertical-align:middle}
+table thead th,table tfoot th{font-weight:bold}
+tbody tr th{background:#f7f8f7}
+tbody tr th,tbody tr th p,tfoot tr th,tfoot tr th p{color:rgba(0,0,0,.8);font-weight:bold}
+p.tableblock>code:only-child{background:none;padding:0}
+p.tableblock{font-size:1em}
+ol{margin-left:1.75em}
+ul li ol{margin-left:1.5em}
+dl dd{margin-left:1.125em}
+dl dd:last-child,dl dd:last-child>:last-child{margin-bottom:0}
+li p,ul dd,ol dd,.olist .olist,.ulist .ulist,.ulist .olist,.olist .ulist{margin-bottom:.625em}
+ul.checklist,ul.none,ol.none,ul.no-bullet,ol.no-bullet,ol.unnumbered,ul.unstyled,ol.unstyled{list-style-type:none}
+ul.no-bullet,ol.no-bullet,ol.unnumbered{margin-left:.625em}
+ul.unstyled,ol.unstyled{margin-left:0}
+li>p:empty:only-child::before{content:"";display:inline-block}
+ul.checklist>li>p:first-child{margin-left:-1em}
+ul.checklist>li>p:first-child>.fa-square-o:first-child,ul.checklist>li>p:first-child>.fa-check-square-o:first-child{width:1.25em;font-size:.8em;position:relative;bottom:.125em}
+ul.checklist>li>p:first-child>input[type=checkbox]:first-child{margin-right:.25em}
+ul.inline{display:flex;flex-flow:row wrap;list-style:none;margin:0 0 .625em -1.25em}
+ul.inline>li{margin-left:1.25em}
+.unstyled dl dt{font-weight:400;font-style:normal}
+ol.arabic{list-style-type:decimal}
+ol.decimal{list-style-type:decimal-leading-zero}
+ol.loweralpha{list-style-type:lower-alpha}
+ol.upperalpha{list-style-type:upper-alpha}
+ol.lowerroman{list-style-type:lower-roman}
+ol.upperroman{list-style-type:upper-roman}
+ol.lowergreek{list-style-type:lower-greek}
+.hdlist>table,.colist>table{border:0;background:none}
+.hdlist>table>tbody>tr,.colist>table>tbody>tr{background:none}
+td.hdlist1,td.hdlist2{vertical-align:top;padding:0 .625em}
+td.hdlist1{font-weight:bold;padding-bottom:1.25em}
+td.hdlist2{word-wrap:anywhere}
+.literalblock+.colist,.listingblock+.colist{margin-top:-.5em}
+.colist td:not([class]):first-child{padding:.4em .75em 0;line-height:1;vertical-align:top}
+.colist td:not([class]):first-child img{max-width:none}
+.colist td:not([class]):last-child{padding:.25em 0}
+.thumb,.th{line-height:0;display:inline-block;border:4px solid #fff;box-shadow:0 0 0 1px #ddd}
+.imageblock.left{margin:.25em .625em 1.25em 0}
+.imageblock.right{margin:.25em 0 1.25em .625em}
+.imageblock>.title{margin-bottom:0}
+.imageblock.thumb,.imageblock.th{border-width:6px}
+.imageblock.thumb>.title,.imageblock.th>.title{padding:0 .125em}
+.image.left,.image.right{margin-top:.25em;margin-bottom:.25em;display:inline-block;line-height:0}
+.image.left{margin-right:.625em}
+.image.right{margin-left:.625em}
+a.image{text-decoration:none;display:inline-block}
+a.image object{pointer-events:none}
+sup.footnote,sup.footnoteref{font-size:.875em;position:static;vertical-align:super}
+sup.footnote a,sup.footnoteref a{text-decoration:none}
+sup.footnote a:active,sup.footnoteref a:active,#footnotes .footnote a:first-of-type:active{text-decoration:underline}
+#footnotes{padding-top:.75em;padding-bottom:.75em;margin-bottom:.625em}
+#footnotes hr{width:20%;min-width:6.25em;margin:-.25em 0 .75em;border-width:1px 0 0}
+#footnotes .footnote{padding:0 .375em 0 .225em;line-height:1.3334;font-size:.875em;margin-left:1.2em;margin-bottom:.2em}
+#footnotes .footnote a:first-of-type{font-weight:bold;text-decoration:none;margin-left:-1.05em}
+#footnotes .footnote:last-of-type{margin-bottom:0}
+#content #footnotes{margin-top:-.625em;margin-bottom:0;padding:.75em 0}
+div.unbreakable{page-break-inside:avoid}
+.big{font-size:larger}
+.small{font-size:smaller}
+.underline{text-decoration:underline}
+.overline{text-decoration:overline}
+.line-through{text-decoration:line-through}
+.aqua{color:#00bfbf}
+.aqua-background{background:#00fafa}
+.black{color:#000}
+.black-background{background:#000}
+.blue{color:#0000bf}
+.blue-background{background:#0000fa}
+.fuchsia{color:#bf00bf}
+.fuchsia-background{background:#fa00fa}
+.gray{color:#606060}
+.gray-background{background:#7d7d7d}
+.green{color:#006000}
+.green-background{background:#007d00}
+.lime{color:#00bf00}
+.lime-background{background:#00fa00}
+.maroon{color:#600000}
+.maroon-background{background:#7d0000}
+.navy{color:#000060}
+.navy-background{background:#00007d}
+.olive{color:#606000}
+.olive-background{background:#7d7d00}
+.purple{color:#600060}
+.purple-background{background:#7d007d}
+.red{color:#bf0000}
+.red-background{background:#fa0000}
+.silver{color:#909090}
+.silver-background{background:#bcbcbc}
+.teal{color:#006060}
+.teal-background{background:#007d7d}
+.white{color:#bfbfbf}
+.white-background{background:#fafafa}
+.yellow{color:#bfbf00}
+.yellow-background{background:#fafa00}
+span.icon>.fa{cursor:default}
+a span.icon>.fa{cursor:inherit}
+.admonitionblock td.icon [class^="fa icon-"]{font-size:2.5em;text-shadow:1px 1px 2px rgba(0,0,0,.5);cursor:default}
+.admonitionblock td.icon .icon-note::before{content:"\f05a";color:#19407c}
+.admonitionblock td.icon .icon-tip::before{content:"\f0eb";text-shadow:1px 1px 2px rgba(155,155,0,.8);color:#111}
+.admonitionblock td.icon .icon-warning::before{content:"\f071";color:#bf6900}
+.admonitionblock td.icon .icon-caution::before{content:"\f06d";color:#bf3400}
+.admonitionblock td.icon .icon-important::before{content:"\f06a";color:#bf0000}
+.conum[data-value]{display:inline-block;color:#fff!important;background:rgba(0,0,0,.8);border-radius:50%;text-align:center;font-size:.75em;width:1.67em;height:1.67em;line-height:1.67em;font-family:"Open Sans","DejaVu Sans",sans-serif;font-style:normal;font-weight:bold}
+.conum[data-value] *{color:#fff!important}
+.conum[data-value]+b{display:none}
+.conum[data-value]::after{content:attr(data-value)}
+pre .conum[data-value]{position:relative;top:-.125em}
+b.conum *{color:inherit!important}
+.conum:not([data-value]):empty{display:none}
+dt,th.tableblock,td.content,div.footnote{text-rendering:optimizeLegibility}
+h1,h2,p,td.content,span.alt,summary{letter-spacing:-.01em}
+p strong,td.content strong,div.footnote strong{letter-spacing:-.005em}
+p,blockquote,dt,td.content,td.hdlist1,span.alt,summary{font-size:1.0625rem}
+p{margin-bottom:1.25rem}
+.sidebarblock p,.sidebarblock dt,.sidebarblock td.content,p.tableblock{font-size:1em}
+.exampleblock>.content{background:#fffef7;border-color:#e0e0dc;box-shadow:0 1px 4px #e0e0dc}
+.print-only{display:none!important}
+@page{margin:1.25cm .75cm}
+@media print{*{box-shadow:none!important;text-shadow:none!important}
+html{font-size:80%}
+a{color:inherit!important;text-decoration:underline!important}
+a.bare,a[href^="#"],a[href^="mailto:"]{text-decoration:none!important}
+a[href^="http:"]:not(.bare)::after,a[href^="https:"]:not(.bare)::after{content:"(" attr(href) ")";display:inline-block;font-size:.875em;padding-left:.25em}
+abbr[title]{border-bottom:1px dotted}
+abbr[title]::after{content:" (" attr(title) ")"}
+pre,blockquote,tr,img,object,svg{page-break-inside:avoid}
+thead{display:table-header-group}
+svg{max-width:100%}
+p,blockquote,dt,td.content{font-size:1em;orphans:3;widows:3}
+h2,h3,#toctitle,.sidebarblock>.content>.title{page-break-after:avoid}
+#header,#content,#footnotes,#footer{max-width:none}
+#toc,.sidebarblock,.exampleblock>.content{background:none!important}
+#toc{border-bottom:1px solid #dddddf!important;padding-bottom:0!important}
+body.book #header{text-align:center}
+body.book #header>h1:first-child{border:0!important;margin:2.5em 0 1em}
+body.book #header .details{border:0!important;display:block;padding:0!important}
+body.book #header .details span:first-child{margin-left:0!important}
+body.book #header .details br{display:block}
+body.book #header .details br+span::before{content:none!important}
+body.book #toc{border:0!important;text-align:left!important;padding:0!important;margin:0!important}
+body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-break-before:always}
+.listingblock code[data-lang]::before{display:block}
+#footer{padding:0 .9375em}
+.hide-on-print{display:none!important}
+.print-only{display:block!important}
+.hide-for-print{display:none!important}
+.show-for-print{display:inherit!important}}
+@media amzn-kf8,print{#header>h1:first-child{margin-top:1.25rem}
+.sect1{padding:0!important}
+.sect1+.sect1{border:0}
+#footer{background:none}
+#footer-text{color:rgba(0,0,0,.6);font-size:.9em}}
+@media amzn-kf8{#header,#content,#footnotes,#footer{padding:0}}
+</style>
+</head>
+<body class="article">
+<div id="header">
+</div>
+<div id="content">
+<div class="paragraph">
+<p>capitulo 2 (separar do restante que era capitulo 1)</p>
+</div>
+<div class="paragraph">
+<p>capitulo 16</p>
+</div>
+<div class="paragraph">
+<p><strong># Análise do espectro de magnitude de uma imagem senoidal</strong></p>
+</div>
+<div class="paragraph">
+<p><strong>## 1. Comparação do espectro de magnitude com o valor teórico</strong></p>
+</div>
+<div class="paragraph">
+<p>Inicialmente, foi utilizada a imagem senoidal de 256 × 256 pixels
+apresentada na Figura 42 do tutorial. A imagem possui 8 períodos na
+direção horizontal, com amplitude 127 e valor médio 128.</p>
+</div>
+<div class="paragraph">
+<p>Teoricamente, a Transformada de Fourier de uma senoide apresenta dois
+picos simétricos, correspondentes às frequências positiva e negativa da
+função. Como a imagem também possui um valor médio diferente de zero,
+existe uma componente de frequência zero (DC), localizada no centro do
+espectro após a aplicação da função <code>swapQuadrants()</code>.</p>
+</div>
+<div class="paragraph">
+<p>Considerando os 8 períodos distribuídos em 256 pixels, os picos das
+frequências positiva e negativa devem aparecer nas posições (120, 128) e
+(136, 128), respectivamente, enquanto a componente DC fica na posição
+(128, 128).</p>
+</div>
+<div class="paragraph">
+<p>Na primeira execução, utilizando a imagem PNG, foi possível observar os
+componentes principais da transformada. Entretanto, o resultado
+apresenta diferenças em relação ao comportamento teórico devido à
+representação dos pixels em 8 bits, que provoca perda de precisão nos
+valores originais da senoide.</p>
+</div>
+<div class="paragraph">
+<p><strong>## 2. Adaptação do programa dft.cpp para leitura do arquivo YAML</strong></p>
+</div>
+<div class="paragraph">
+<p>Para realizar uma comparação mais precisa, o programa <code>dft.cpp</code> foi
+modificado utilizando como referência o programa <code>filestorage.cpp</code>.</p>
+</div>
+<div class="paragraph">
+<p>A principal alteração foi substituir a leitura da imagem por meio da
+função <code>imread()</code> pela leitura da matriz armazenada no arquivo YAML,
+utilizando a classe <code>cv::FileStorage</code>.</p>
+</div>
+<div class="paragraph">
+<p>O arquivo <code>senoide-256.yml</code> contém a matriz original de 256 × 256 pixels
+armazenada no formato de ponto flutuante de 32 bits (<code>CV_32F</code>). Dessa
+maneira, os valores da senoide são preservados sem a conversão para
+inteiros de 8 bits.</p>
+</div>
+<div class="paragraph">
+<p><strong><mark>#</mark> Código-fonte: dft.cpp</strong></p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlight"><code class="language-cpp" data-lang="cpp">#include &lt;iostream&gt;
+
+#include &lt;opencv2/opencv.hpp&gt;
+
+#include &lt;vector&gt;
+
+void swapQuadrants(cv::Mat&amp; image) \{
+
+  cv::Mat tmp, A, B, C, D;
+
+  image = image(cv::Rect(0, 0, image.cols &amp; -2,
+
+  image.rows &amp; -2));
+
+  int centerX = image.cols / 2;
+
+  int centerY = image.rows / 2;
+
+  A = image(cv::Rect(0, 0, centerX, centerY));
+
+  B = image(cv::Rect(centerX, 0, centerX, centerY));
+
+  C = image(cv::Rect(0, centerY, centerX, centerY));
+
+  D = image(cv::Rect(centerX, centerY, centerX, centerY));
+
+  A.copyTo(tmp);
+
+  D.copyTo(A);
+
+  tmp.copyTo(D);
+
+  C.copyTo(tmp);
+
+  B.copyTo(C);
+
+  tmp.copyTo(B);
+
+}
+
+int main(int argc, char** argv) \{
+
+  if (argc &lt; 2) \{
+
+  std::cout &lt;&lt; "`Uso:`" &lt;&lt; argv[0]
+
+  &lt;&lt; ” senoide-256.yml” &lt;&lt; std::endl;
+
+  return EXIT_FAILURE;
+
+  }
+
+  cv::Mat image, padded, complexImage;
+
+  std::vector&lt;cv::Mat&gt; planos;
+
+  // Leitura da matriz armazenada no arquivo YAML
+
+  cv::FileStorage fs(argv[1], cv::FileStorage::READ);
+
+  if (!fs.isOpened()) \{
+
+  std::cout &lt;&lt; "`Erro abrindo arquivo YAML:`"
+
+  &lt;&lt; argv[1] &lt;&lt; std::endl;
+
+  return EXIT_FAILURE;
+
+  }
+
+  fs["`mat`"] &gt;&gt; image;
+
+  fs.release();
+
+  if (image.empty()) \{
+
+  std::cout &lt;&lt; "`Erro lendo a matriz do arquivo YAML.`"
+
+  &lt;&lt; std::endl;
+
+  return EXIT_FAILURE;
+
+  }
+
+  if (image.type() != CV_32FC1) \{
+
+  std::cout &lt;&lt; "`A imagem precisa estar no formato CV_32FC1.`"
+
+  &lt;&lt; std::endl;
+
+  return EXIT_FAILURE;
+
+  }
+
+  // Expansão da imagem para o tamanho ideal da DFT
+
+  int dft_M = cv::getOptimalDFTSize(image.rows);
+
+  int dft_N = cv::getOptimalDFTSize(image.cols);
+
+  cv::copyMakeBorder(
+
+  image, padded,
+
+  0, dft_M - image.rows,
+
+  0, dft_N - image.cols,
+
+  cv::BORDER_CONSTANT,
+
+  cv::Scalar::all(0)
+
+  );
+
+  // Preparação dos planos real e imaginário
+
+  planos.push_back(padded);
+
+  planos.push_back(cv::Mat::zeros(padded.size(), CV_32F));
+
+  // Combinação dos planos
+
+  cv::merge(planos, complexImage);
+
+  // Cálculo da DFT
+
+  cv::dft(complexImage, complexImage);
+
+  // Centralização do espectro
+
+  swapQuadrants(complexImage);
+
+  // Separação das partes real e imaginária
+
+  cv::split(complexImage, planos);
+
+  // Cálculo do espectro de magnitude
+
+  cv::Mat magn;
+
+  cv::magnitude(planos[0], planos[1], magn);
+
+  // Compressão logarítmica
+
+  magn += cv::Scalar::all(1);
+
+  cv::log(magn, magn);
+
+  // Normalização para visualização
+
+  cv::normalize(magn, magn, 0, 1, cv::NORM_MINMAX);
+
+  // Preparação da imagem original para exibição
+
+  cv::Mat displayImage;
+
+  cv::normalize(image, displayImage, 0, 255,
+
+  cv::NORM_MINMAX);
+
+  displayImage.convertTo(displayImage, CV_8U);
+
+  // Exibição dos resultados
+
+  cv::imshow("`Imagem original`", displayImage);
+
+  cv::imshow("`Espectro de magnitude`", magn);
+
+  cv::waitKey();
+
+  return EXIT_SUCCESS;
+
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><strong><mark>#</mark> Compilação e execução</strong></p>
+</div>
+<div class="paragraph">
+<p>O programa foi compilado utilizando o OpenCV instalado no sistema:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlight"><code class="language-bash" data-lang="bash">g++ dft.cpp -o dft `pkg-config –cflags –libs opencv5`</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Em seguida, foi executado utilizando o arquivo YAML:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlight"><code class="language-bash" data-lang="bash">./dft senoide-256.yml</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><strong>## 3. Comparação do novo espectro com o valor teórico</strong></p>
+</div>
+<div class="paragraph">
+<p>Após a modificação, o espectro de magnitude foi calculado novamente,
+agora utilizando diretamente os valores armazenados em ponto flutuante
+no arquivo YAML.</p>
+</div>
+<div class="paragraph">
+<p>O resultado apresenta os componentes de frequência esperados
+teoricamente: uma componente central, associada ao valor médio da
+imagem, e dois picos simétricos, correspondentes às frequências positiva
+e negativa da senoide.</p>
+</div>
+<div class="paragraph">
+<p>Em comparação com o resultado obtido utilizando a imagem PNG, a
+utilização do arquivo YAML reduz as alterações provocadas pela
+quantização dos pixels, proporcionando um espectro mais próximo do
+comportamento teórico.</p>
+</div>
+<div class="paragraph">
+<p><strong>## 4. Análise das diferenças entre os resultados</strong></p>
+</div>
+<div class="paragraph">
+<p>A principal diferença entre os dois resultados está na precisão dos
+dados utilizados no cálculo da Transformada de Fourier.</p>
+</div>
+<div class="paragraph">
+<p>A imagem PNG utiliza 8 bits por pixel, representando os valores por
+números inteiros entre 0 e 255. Durante a conversão dos valores
+originais da senoide para esse formato, ocorrem arredondamentos, que
+introduzem pequenas alterações nos valores dos pixels.</p>
+</div>
+<div class="paragraph">
+<p>Essas alterações podem gerar componentes adicionais no espectro de
+frequência, afastando o resultado do comportamento ideal.</p>
+</div>
+<div class="paragraph">
+<p>Já o arquivo YAML armazena os valores em ponto flutuante de 32 bits
+(<code>CV_32F</code>), preservando melhor os valores originais da senoide e
+reduzindo os erros provocados pela quantização.</p>
+</div>
+<div class="paragraph">
+<p>Portanto, o espectro calculado a partir do YAML fica mais próximo do
+valor teórico porque utiliza dados com maior precisão, reduzindo as
+alterações introduzidas pela conversão da imagem para 8 bits.</p>
+</div>
+<div class="paragraph">
+<p>resultado imagem:</p>
+</div>
+<div class="paragraph">
+<p>senoide-256.png</p>
+</div>
+<div class="paragraph">
+<p>capitulo 17</p>
+</div>
+<div class="paragraph">
+<p><strong># Implementação do Filtro Homomórfico</strong></p>
+</div>
+<div class="paragraph">
+<p><strong>## 1. Objetivo</strong></p>
+</div>
+<div class="paragraph">
+<p>Implementar um filtro homomórfico utilizando como referência o programa
+<code>dftfilter.cpp</code>, com o objetivo de melhorar imagens que apresentam
+iluminação irregular. Para isso, foi utilizada uma imagem em tons de
+cinza, realizando o processamento no domínio da frequência por meio da
+Transformada Discreta de Fourier (DFT).</p>
+</div>
+<div class="paragraph">
+<p><strong>## 2. Fundamentação teórica</strong></p>
+</div>
+<div class="paragraph">
+<p>O filtro homomórfico é uma técnica de processamento digital de imagens
+utilizada para corrigir problemas de iluminação não uniforme. Seu
+funcionamento considera que uma imagem pode ser representada pelo
+produto de duas componentes: iluminação e refletância.</p>
+</div>
+<div class="paragraph">
+<p>\[</p>
+</div>
+<div class="paragraph">
+<p>f(x,y)=i(x,y)r(x,y)</p>
+</div>
+<div class="paragraph">
+<p>\]</p>
+</div>
+<div class="paragraph">
+<p>Onde:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>\(f(x,y)\) representa a imagem observada;</p>
+</li>
+<li>
+<p>\(i(x,y)\) representa a componente de iluminação;</p>
+</li>
+<li>
+<p>\(r(x,y)\) representa a componente de refletância, responsável pelos
+detalhes e características dos objetos.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Como a iluminação geralmente apresenta variações lentas, ela está
+associada predominantemente às baixas frequências. Já os detalhes e as
+transições de intensidade estão relacionados às altas frequências.</p>
+</div>
+<div class="paragraph">
+<p>Para separar essas componentes, inicialmente é aplicado o logaritmo
+natural à imagem, transformando a multiplicação em uma soma:</p>
+</div>
+<div class="paragraph">
+<p>\[</p>
+</div>
+<div class="paragraph">
+<p>(f(x,y))=(i(x,y))+(r(x,y))</p>
+</div>
+<div class="paragraph">
+<p>\]</p>
+</div>
+<div class="paragraph">
+<p>Em seguida, é calculada a Transformada Discreta de Fourier, permitindo
+aplicar um filtro no domínio da frequência.</p>
+</div>
+<div class="paragraph">
+<p>A função de transferência utilizada é:</p>
+</div>
+<div class="paragraph">
+<p>\[</p>
+</div>
+<div class="paragraph">
+<p>H(u,v)=(_H-_L)</p>
+</div>
+<div class="paragraph">
+<p>+_L</p>
+</div>
+<div class="paragraph">
+<p>\]</p>
+</div>
+<div class="paragraph">
+<p>Onde:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>\(_L\) controla a atenuação das baixas frequências;</p>
+</li>
+<li>
+<p>\(_H\) controla o realce das altas frequências;</p>
+</li>
+<li>
+<p>\(D(u,v)\) representa a distância entre a frequência analisada e a
+origem do espectro;</p>
+</li>
+<li>
+<p>\(D_0\) determina a frequência de corte;</p>
+</li>
+<li>
+<p>\(c\) controla a velocidade de transição do filtro.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Após a filtragem, é calculada a transformada inversa e aplicada a função
+exponencial, recuperando a imagem no domínio espacial.</p>
+</div>
+<div class="paragraph">
+<p><strong>## 3. Desenvolvimento</strong></p>
+</div>
+<div class="paragraph">
+<p>A implementação foi realizada em C++ utilizando a biblioteca OpenCV,
+tendo como referência o programa <code>dftfilter.cpp</code>.</p>
+</div>
+<div class="paragraph">
+<p>Inicialmente, a imagem é carregada em tons de cinza e convertida para o
+formato <code>CV_32F</code>. Em seguida, é aplicado o logaritmo natural,
+adicionando-se 1 aos pixels para evitar problemas com valores iguais a
+zero.</p>
+</div>
+<div class="paragraph">
+<p>A imagem é então expandida para dimensões adequadas à execução da DFT,
+utilizando preenchimento por replicação das bordas. São criados dois
+planos, um para a parte real e outro para a parte imaginária, que são
+combinados para formar a matriz complexa.</p>
+</div>
+<div class="paragraph">
+<p>Após calcular a DFT, os quadrantes do espectro são reorganizados para
+posicionar a origem no centro da imagem. Em seguida, é construído o
+filtro homomórfico e realizada a multiplicação entre o espectro da
+imagem e a função de transferência.</p>
+</div>
+<div class="paragraph">
+<p>Por fim, os quadrantes são reorganizados novamente, a transformada
+inversa é calculada e a função exponencial é aplicada para recuperar a
+imagem original. O resultado é normalizado para o intervalo de 0 a 255 e
+convertido para o formato de imagem de 8 bits.</p>
+</div>
+<div class="paragraph">
+<p><strong>## 4. Código implementado</strong></p>
+</div>
+<div class="paragraph">
+<p>O programa desenvolvido foi denominado <code>homomorphic.cpp</code>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlight"><code class="language-cpp" data-lang="cpp">#include &lt;iostream&gt;
+
+#include &lt;vector&gt;
+
+#include &lt;cmath&gt;
+
+#include &lt;cstdlib&gt;
+
+#include &lt;opencv2/opencv.hpp&gt;
+
+using namespace cv;
+
+using namespace std;
+
+// Centraliza ou descentraliza os quadrantes da DFT
+
+void swapQuadrants(Mat&amp; image) \{
+
+  Mat tmp, A, B, C, D;
+
+  image = image(Rect(0, 0,
+
+  image.cols &amp; -2,
+
+  image.rows &amp; -2));
+
+  int centerX = image.cols / 2;
+
+  int centerY = image.rows / 2;
+
+  A = image(Rect(0, 0, centerX, centerY));
+
+  B = image(Rect(centerX, 0, centerX, centerY));
+
+  C = image(Rect(0, centerY, centerX, centerY));
+
+  D = image(Rect(centerX, centerY, centerX, centerY));
+
+  A.copyTo(tmp);
+
+  D.copyTo(A);
+
+  tmp.copyTo(D);
+
+  C.copyTo(tmp);
+
+  B.copyTo(C);
+
+  tmp.copyTo(B);
+
+}
+
+// Cria o filtro homomorfico
+
+void makeHomomorphicFilter(
+
+  const Mat&amp; image,
+
+  Mat&amp; filter,
+
+  float gammaL,
+
+  float gammaH,
+
+  float D0,
+
+  float c
+
+) \{
+
+  Mat H(image.size(), CV_32F);
+
+  int centerX = image.cols / 2;
+
+  int centerY = image.rows / 2;
+
+  for (int i = 0; i &lt; image.rows; i++) \{
+
+  for (int j = 0; j &lt; image.cols; j++) \{
+
+  float D2 = pow(i - centerY, 2) +
+
+  pow(j - centerX, 2);
+
+  H.at&lt;float&gt;(i, j) =
+
+  (gammaH - gammaL) *
+
+  (1.0f - exp(-c * D2 / (D0 * D0)))
+
+  + gammaL;
+
+  }
+
+  }
+
+  Mat planes[] = \{
+
+  H,
+
+  Mat::zeros(H.size(), CV_32F)
+
+  };
+
+  merge(planes, 2, filter);
+
+}
+
+int main(int argc, char** argv) \{
+
+  if (argc &lt; 2) \{
+
+  cout &lt;&lt; "`Uso: ./homomorphic imagem.png`" &lt;&lt; endl;
+
+  return EXIT_FAILURE;
+
+  }
+
+  Mat image, floatImage, logImage;
+
+  Mat padded, complexImage;
+
+  vector&lt;Mat&gt; planes;
+
+  // Leitura da imagem em tons de cinza
+
+  image = imread(argv[1], IMREAD_GRAYSCALE);
+
+  if (image.empty()) \{
+
+  cout &lt;&lt; "`Erro abrindo imagem:`"
+
+  &lt;&lt; argv[1] &lt;&lt; endl;
+
+  return EXIT_FAILURE;
+
+  }
+
+  // Conversao para ponto flutuante
+
+  image.convertTo(floatImage, CV_32F);
+
+  // Aplicacao do logaritmo
+
+  logImage = floatImage + 1.0f;
+
+  log(logImage, logImage);
+
+  // Calcula o tamanho ideal para a DFT
+
+  int dft_M = getOptimalDFTSize(image.rows);
+
+  int dft_N = getOptimalDFTSize(image.cols);
+
+  // Expande a imagem por replicacao das bordas
+
+  copyMakeBorder(
+
+  logImage,
+
+  padded,
+
+  0, dft_M - logImage.rows,
+
+  0, dft_N - logImage.cols,
+
+  BORDER_REPLICATE
+
+  );
+
+  // Prepara os planos real e imaginario
+
+  planes.push_back(padded);
+
+  planes.push_back(
+
+  Mat::zeros(padded.size(), CV_32F)
+
+  );
+
+  merge(planes, complexImage);
+
+  // Calcula a DFT
+
+  dft(complexImage, complexImage);
+
+  // Centraliza o espectro
+
+  swapQuadrants(complexImage);
+
+  // Parametros do filtro homomorfico
+
+  float gammaL = 0.9f;
+
+  float gammaH = 1.5f;
+
+  float D0 = 40.0f;
+
+  float c = 1.0f;
+
+  // Cria e aplica o filtro
+
+  Mat filter;
+
+  makeHomomorphicFilter(
+
+  complexImage,
+
+  filter,
+
+  gammaL,
+
+  gammaH,
+
+  D0,
+
+  c
+
+  );
+
+  mulSpectrums(
+
+  complexImage,
+
+  filter,
+
+  complexImage,
+
+  0
+
+  );
+
+  // Descentraliza o espectro
+
+  swapQuadrants(complexImage);
+
+  // Calcula a DFT inversa
+
+  idft(
+
+  complexImage,
+
+  complexImage,
+
+  DFT_SCALE | DFT_REAL_OUTPUT
+
+  );
+
+  // Recorta a imagem para o tamanho original
+
+  Mat result = complexImage(
+
+  Rect(0, 0, image.cols, image.rows)
+
+  ).clone();
+
+  // Aplica a exponencial inversa do logaritmo
+
+  exp(result, result);
+
+  result -= 1.0f;
+
+  // Normaliza para o intervalo de 0 a 255
+
+  normalize(
+
+  result,
+
+  result,
+
+  0,
+
+  255,
+
+  NORM_MINMAX
+
+  );
+
+  result.convertTo(result, CV_8U);
+
+  // Exibe e salva os resultados
+
+  imshow("`Imagem Original`", image);
+
+  imshow("`Imagem com Filtro Homomorfico`", result);
+
+  imwrite("`resultado_homomorphic.png`", result);
+
+  waitKey(0);
+
+  return EXIT_SUCCESS;
+
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><strong>## 5. Experimento e ajuste dos parâmetros</strong></p>
+</div>
+<div class="paragraph">
+<p>Para testar o filtro, foi utilizada uma imagem de um ambiente interno,
+em tons de cinza, que apresenta regiões com diferentes intensidades de
+iluminação. A cena possui áreas mais claras, principalmente nas paredes,
+e regiões mais escuras nos cantos, no piso e em torno da janela.</p>
+</div>
+<div class="paragraph">
+<p>O objetivo foi avaliar a capacidade do filtro homomórfico de reduzir as
+variações de iluminação, preservando os detalhes presentes na imagem.</p>
+</div>
+<div class="paragraph">
+<p>Foram ajustados os parâmetros da função de transferência para obter um
+resultado satisfatório. A configuração utilizada no último teste foi:</p>
+</div>
+<div class="paragraph">
+<p>| Parâmetro | Valor |</p>
+</div>
+<div class="paragraph">
+<p>|—|—:|</p>
+</div>
+<div class="paragraph">
+<p>| γL | 0,9 |</p>
+</div>
+<div class="paragraph">
+<p>| γH | 1,5 |</p>
+</div>
+<div class="paragraph">
+<p>| D0 | 40 |</p>
+</div>
+<div class="paragraph">
+<p>| c | 1,0 |</p>
+</div>
+<div class="paragraph">
+<p>O valor de \(_L=0,9\) proporciona uma atenuação moderada das baixas
+frequências, enquanto \(_H=1,5\) permite um realce moderado das altas
+frequências. O parâmetro \(D_0=40\) define a frequência de corte
+utilizada, e \(c=1,0\) controla a transição entre as frequências.</p>
+</div>
+<div class="paragraph">
+<p><strong>## 6. Resultados</strong></p>
+</div>
+<div class="paragraph">
+<p>A Figura 1 apresenta a imagem original utilizada no experimento,
+enquanto a Figura 2 apresenta o resultado após a aplicação do filtro
+homomórfico.</p>
+</div>
+<div class="paragraph">
+<p><strong><strong>Figura 1 – Imagem original em tons de cinza.</strong></strong></p>
+</div>
+<div class="paragraph">
+<p><strong>[Inserir captura da janela &#8220;Imagem Original&#8221;.]</strong></p>
+</div>
+<div class="paragraph">
+<p><strong><strong>Figura 2 – Imagem após a aplicação do filtro homomórfico.</strong></strong></p>
+</div>
+<div class="paragraph">
+<p><strong>[Inserir captura da janela &#8220;Imagem com Filtro Homomorfico&#8221;.]</strong></p>
+</div>
+<div class="paragraph">
+<p>Ao comparar os resultados, observa-se que o filtro modifica a
+distribuição de intensidade da imagem, proporcionando uma alteração no
+contraste e na iluminação das diferentes regiões da cena.</p>
+</div>
+<div class="paragraph">
+<p>A imagem processada preserva as principais estruturas e características
+da cena, como a janela, as paredes, o radiador e a porta. Entretanto,
+ainda existem regiões escuras, principalmente nos cantos e no piso.</p>
+</div>
+<div class="paragraph">
+<p>Os resultados demonstram que o filtro homomórfico permite controlar a
+contribuição das baixas e altas frequências, sendo possível ajustar sua
+intensidade de acordo com as características da imagem.</p>
+</div>
+<div class="paragraph">
+<p><strong>## 7. Conclusão</strong></p>
+</div>
+<div class="paragraph">
+<p>A atividade permitiu implementar e testar o filtro homomórfico
+utilizando a Transformada Discreta de Fourier e a biblioteca OpenCV.</p>
+</div>
+<div class="paragraph">
+<p>O processamento foi realizado por meio da aplicação do logaritmo,
+transformação para o domínio da frequência, filtragem, transformação
+inversa e aplicação da função exponencial.</p>
+</div>
+<div class="paragraph">
+<p>Os ajustes dos parâmetros permitiram controlar a atenuação das
+componentes de baixa frequência e o realce das componentes de alta
+frequência. Com isso, foi possível modificar a distribuição de
+iluminação e o contraste da imagem, preservando suas principais
+características.</p>
+</div>
+<div class="paragraph">
+<p>Conclui-se que o filtro homomórfico é uma ferramenta útil para o
+processamento de imagens com iluminação irregular, permitindo ajustar a
+resposta em frequência para obter resultados adequados às
+características da cena.</p>
+</div>
+<div class="paragraph">
+<p>imagem saida</p>
+</div>
+<div class="paragraph">
+<p>resultado_homomorphic.png</p>
+</div>
+<div class="paragraph">
+<p>capitulo 18</p>
+</div>
+<div class="paragraph">
+<p>Foi realizada uma correção da iluminação da imagem sementes2.png
+utilizando a imagem original em conjunto com uma versão submetida ao
+filtro Gaussiano.</p>
+</div>
+<div class="paragraph">
+<p>Primeiramente, a imagem foi carregada em escala de cinza e submetida ao
+filtro Gaussiano, utilizando uma máscara de 51 × 51 pixels. A imagem
+suavizada foi utilizada como estimativa da iluminação do ambiente.</p>
+</div>
+<div class="paragraph">
+<p>Em seguida, foi realizada a divisão da imagem original pela imagem
+Gaussiana, corrigindo as variações de iluminação. Os valores foram
+normalizados para o intervalo de 0 a 255.</p>
+</div>
+<div class="paragraph">
+<p>Por fim, foi aplicada a limiarização automática pelo método de Otsu,
+utilizando THRESH_BINARY_INV, para destacar as sementes em relação ao
+fundo.</p>
+</div>
+<div class="paragraph">
+<p>Código utilizado (threshold.cpp)</p>
+</div>
+<div class="paragraph">
+<p>#include &lt;iostream&gt;</p>
+</div>
+<div class="paragraph">
+<p>#include &lt;opencv2/opencv.hpp&gt;</p>
+</div>
+<div class="paragraph">
+<p>int main(int argc, char** argv) \{</p>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>cv::Mat image, gaussian, corrected, binary;</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>image = cv::imread(argv[1], cv::IMREAD_GRAYSCALE);</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>if (image.empty()) \{</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>std::cout &lt;&lt; "`Imagem nao carregou corretamente`";</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>return -1;</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>}</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>// Aplica filtro Gaussiano</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>cv::GaussianBlur(image, gaussian, cv::Size(51, 51), 0);</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>// Converte as imagens para ponto flutuante</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>cv::Mat originalFloat, gaussianFloat;</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>image.convertTo(originalFloat, CV_32F);</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>gaussian.convertTo(gaussianFloat, CV_32F);</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>// Corrige a iluminacao por divisao</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>cv::divide(originalFloat, gaussianFloat, corrected);</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>// Normaliza a imagem corrigida</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>cv::normalize(corrected, corrected, 0, 255,</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>cv::NORM_MINMAX);</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>corrected.convertTo(corrected, CV_8U);</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>// Aplica limiarizacao de Otsu</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>double limiar = cv::threshold(</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>corrected, binary, 0, 255,</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>cv::THRESH_BINARY_INV + cv::THRESH_OTSU</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>);</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>std::cout &lt;&lt; "`Limiar Otsu:`" &lt;&lt; limiar &lt;&lt; std::endl;</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>// Exibe as imagens</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>cv::imshow("`Original`", image);</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>cv::imshow("`Gaussiana`", gaussian);</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>cv::imshow("`Corrigida`", corrected);</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>cv::imshow("`Limiarizacao`", binary);</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>// Salva os resultados</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>cv::imwrite("`gaussiana.png`", gaussian);</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>cv::imwrite("`corrigida.png`", corrected);</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>cv::imwrite("`otsu_corrigida.png`", binary);</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>cv::waitKey(0);</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>return 0;</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>}</p>
+</div>
+<div class="paragraph">
+<p>resultados</p>
+</div>
+<div class="paragraph">
+<p>otsu.png</p>
+</div>
+<div class="paragraph">
+<p>corrigida.png</p>
+</div>
+<div class="paragraph">
+<p>otsu_corrigida.png</p>
+</div>
+<div class="paragraph">
+<p>gaussiana.png</p>
+</div>
+<div class="paragraph">
+<p>capitulo 19</p>
+</div>
+<div class="paragraph">
+<p>Foi desenvolvido o programa cannypoints.cpp, utilizando como referência
+os programas canny.cpp e pontilhismo.cpp.</p>
+</div>
+<div class="paragraph">
+<p>O objetivo foi melhorar a qualidade da imagem pontilhista por meio da
+utilização do algoritmo de Canny para detectar e destacar as bordas dos
+objetos.</p>
+</div>
+<div class="paragraph">
+<p>Inicialmente, a imagem escolhida foi carregada em escala de cinza e
+utilizada para gerar uma imagem pontilhista básica. Os pontos foram
+distribuídos em uma grade com espaçamento de 5 pixels, aplicando
+pequenas variações aleatórias nas posições para deixar o resultado mais
+natural. A intensidade de cada ponto foi definida de acordo com o nível
+de cinza da imagem original.</p>
+</div>
+<div class="paragraph">
+<p>Em seguida, foi aplicado um filtro Gaussiano para reduzir ruídos e
+facilitar a detecção das bordas. Depois, utilizamos o algoritmo de Canny
+com três pares de limiares: 40 e 120, 80 e 240, e 120 e 360.</p>
+</div>
+<div class="paragraph">
+<p>Para cada conjunto de bordas detectado, foram desenhados círculos nas
+posições correspondentes da imagem pontilhista, utilizando raios de 3, 2
+e 1 pixels, respectivamente. Esses pontos receberam tonalidades mais
+escuras para destacar os contornos.</p>
+</div>
+<div class="paragraph">
+<p>Com isso, foi possível combinar o pontilhismo tradicional com a detecção
+de bordas, produzindo uma imagem com melhor definição dos objetos e
+preservação dos detalhes.</p>
+</div>
+<div class="paragraph">
+<p>Código utilizado – cannypoints.cpp</p>
+</div>
+<div class="paragraph">
+<p>#include &lt;iostream&gt;</p>
+</div>
+<div class="paragraph">
+<p>#include &lt;vector&gt;</p>
+</div>
+<div class="paragraph">
+<p>#include &lt;numeric&gt;</p>
+</div>
+<div class="paragraph">
+<p>#include &lt;algorithm&gt;</p>
+</div>
+<div class="paragraph">
+<p>#include &lt;random&gt;</p>
+</div>
+<div class="paragraph">
+<p>#include &lt;chrono&gt;</p>
+</div>
+<div class="paragraph">
+<p>#include &lt;opencv2/opencv.hpp&gt;</p>
+</div>
+<div class="paragraph">
+<p>#define STEP 5</p>
+</div>
+<div class="paragraph">
+<p>#define JITTER 3</p>
+</div>
+<div class="paragraph">
+<p>#define RAIO 2</p>
+</div>
+<div class="paragraph">
+<p>int main(int argc, char** argv) \{</p>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>if (argc &lt; 2) \{</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>std::cout &lt;&lt; "`Uso: ./cannypoints imagem.png`" &lt;&lt; std::endl;</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>return -1;</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>}</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>cv::Mat image, points, blurred, edges;</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>image = cv::imread(argv[1], cv::IMREAD_GRAYSCALE);</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>if (image.empty()) \{</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>std::cout &lt;&lt; "`Nao foi possivel abrir a imagem.`" &lt;&lt; std::endl;</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>return -1;</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>}</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>int width = image.cols;</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>int height = image.rows;</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>points = cv::Mat(height, width, CV_8U, cv::Scalar(255));</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>unsigned seed = std::chrono::system_clock::now()</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>.time_since_epoch().count();</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>std::mt19937 rng(seed);</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>std::vector&lt;int&gt; xrange;</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>std::vector&lt;int&gt; yrange;</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>for (int x = STEP / 2; x &lt; height; x += STEP)</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>xrange.push_back(x);</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>for (int y = STEP / 2; y &lt; width; y += STEP)</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>yrange.push_back(y);</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>std::uniform_int_distribution&lt;int&gt; jitter(-JITTER, JITTER);</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>// Pontilhismo tradicional</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>std::shuffle(xrange.begin(), xrange.end(), rng);</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>for (auto x : xrange) \{</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>std::shuffle(yrange.begin(), yrange.end(), rng);</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>for (auto y : yrange) \{</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>int px = x + jitter(rng);</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>int py = y + jitter(rng);</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>if (px &gt;= 0 &amp;&amp; px &lt; height &amp;&amp;</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>py &gt;= 0 &amp;&amp; py &lt; width) \{</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>int gray = image.at&lt;uchar&gt;(px, py);</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>cv::circle(</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>points,</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>cv::Point(py, px),</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>RAIO,</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>cv::Scalar(gray),</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>cv::FILLED,</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>cv::LINE_AA</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>);</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>}</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>}</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>}</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>// Aplicacao do filtro Gaussiano</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>cv::GaussianBlur(image, blurred, cv::Size(5, 5), 1.0);</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>// Deteccao de bordas com Canny</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>int thresholds[][2] = \{</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>\{40, 120},</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>\{80, 240},</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>\{120, 360}</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>};</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>int radii[] = \{3, 2, 1};</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>for (int i = 0; i &lt; 3; i++) \{</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>cv::Canny(</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>blurred,</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>edges,</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>thresholds[i][0],</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>thresholds[i][1]</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>);</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>for (int x = 0; x &lt; height; x++) \{</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>for (int y = 0; y &lt; width; y++) \{</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>if (edges.at&lt;uchar&gt;(x, y) &gt; 0) \{</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>int gray = image.at&lt;uchar&gt;(x, y);</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>gray = std::max(0, gray - 50);</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>cv::circle(</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>points,</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>cv::Point(y, x),</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>radii[i],</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>cv::Scalar(gray),</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>cv::FILLED,</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>cv::LINE_AA</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>);</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>}</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>}</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>}</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>}</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>// Salvamento e exibicao do resultado</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>cv::imwrite("`cannypoints.jpg`", points);</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>cv::imshow("`Imagem original`", image);</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>cv::imshow("`Pontilhismo com Canny`", points);</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>cv::waitKey(0);</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>return 0;</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>}</p>
+</div>
+<div class="paragraph">
+<p>imagem resultado</p>
+</div>
+<div class="paragraph">
+<p>cannypoints.jpg</p>
+</div>
+<div class="paragraph">
+<p>capitulo 20</p>
+</div>
+<div class="paragraph">
+<p>Foi modificado o programa original kmeans.cpp para utilizar o parâmetro
+nRodadas = 1 e substituir a inicialização cv::KMEANS_PP_CENTERS por
+cv::KMEANS_RANDOM_CENTERS, fazendo com que os centros iniciais dos
+clusters fossem escolhidos aleatoriamente.</p>
+</div>
+<div class="paragraph">
+<p>O programa foi adaptado para executar o algoritmo dez vezes de forma
+independente, utilizando a mesma imagem de entrada e oito clusters. Em
+cada execução, o resultado da segmentação foi salvo em um arquivo
+diferente, permitindo comparar as dez imagens produzidas.</p>
+</div>
+<div class="paragraph">
+<p>Código utilizado (kmeans_random.cpp):</p>
+</div>
+<div class="paragraph">
+<p>#include &lt;iostream&gt;</p>
+</div>
+<div class="paragraph">
+<p>#include &lt;cstdlib&gt;</p>
+</div>
+<div class="paragraph">
+<p>#include &lt;opencv2/opencv.hpp&gt;</p>
+</div>
+<div class="paragraph">
+<p>int main(int argc, char** argv) \{</p>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>int nClusters = 8;</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>int nRodadas = 1;</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>if (argc != 2) \{</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>std::cout &lt;&lt; "`Uso: ./kmeans_random entrada.jpg`";</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>return 0;</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>}</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>cv::Mat img = cv::imread(argv[1], cv::IMREAD_COLOR);</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>if (img.empty()) \{</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>std::cout &lt;&lt; "`Erro ao carregar a imagem!`";</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>return -1;</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>}</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>cv::Mat samples(img.rows * img.cols, 3, CV_32F);</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>for (int y = 0; y &lt; img.rows; y++) \{</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>for (int x = 0; x &lt; img.cols; x++) \{</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>for (int z = 0; z &lt; 3; z++) \{</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>samples.at&lt;float&gt;(y + x * img.rows, z) =</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>img.at&lt;cv::Vec3b&gt;(y, x)[z];</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>}</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>}</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>}</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>for (int rodada = 1; rodada &lt;= 10; rodada++) \{</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>cv::Mat rotulos, centros;</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>cv::kmeans(</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>samples,</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>nClusters,</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>rotulos,</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>cv::TermCriteria(</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>cv::TermCriteria::EPS | cv::TermCriteria::COUNT,</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>10000,</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>0.0001</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>),</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>nRodadas,</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>cv::KMEANS_RANDOM_CENTERS,</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>centros</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>);</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>cv::Mat rotulada(img.size(), img.type());</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>for (int y = 0; y &lt; img.rows; y++) \{</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>for (int x = 0; x &lt; img.cols; x++) \{</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>int indice = rotulos.at&lt;int&gt;(y + x * img.rows, 0);</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>for (int z = 0; z &lt; 3; z++) \{</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>rotulada.at&lt;cv::Vec3b&gt;(y, x)[z] =</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>(uchar)centros.at&lt;float&gt;(indice, z);</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>}</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>}</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>}</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>std::string nomeArquivo =</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>"`resultado_`" + std::to_string(rodada) + "`.jpg`";</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>cv::imwrite(nomeArquivo, rotulada);</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>std::cout &lt;&lt; "`Rodada`" &lt;&lt; rodada</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>&lt;&lt; ” salva em ” &lt;&lt; nomeArquivo &lt;&lt; std::endl;</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>}</pre>
+</div>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>return 0;</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>}</p>
+</div>
+<div class="paragraph">
+<p>Ao comparar as dez imagens geradas, podem ser observadas diferenças nas
+cores e nos agrupamentos dos pixels. Isso ocorre porque o
+KMEANS_RANDOM_CENTERS seleciona aleatoriamente os centros iniciais dos
+clusters em cada execução. Como o algoritmo depende desses centros para
+realizar a classificação dos pixels, diferentes inicializações podem
+levar a diferentes resultados finais.</p>
+</div>
+<div class="paragraph">
+<p>Além disso, como foi utilizado nRodadas = 1, cada execução realiza
+apenas uma tentativa, podendo convergir para diferentes mínimos locais.
+Portanto, as imagens podem apresentar diferenças significativas mesmo
+utilizando os mesmos parâmetros e a mesma imagem original.</p>
+</div>
+<div class="paragraph">
+<p>resultado imagems</p>
+</div>
+<div class="paragraph">
+<p>resultado_1.jpg</p>
+</div>
+<div class="paragraph">
+<p>resultado_2.jpg</p>
+</div>
+<div class="paragraph">
+<p>resultado_3.jpg</p>
+</div>
+<div class="paragraph">
+<p>resultado_4.jpg</p>
+</div>
+<div class="paragraph">
+<p>resultado_5.jpg</p>
+</div>
+<div class="paragraph">
+<p>resultado_6.jpg</p>
+</div>
+<div class="paragraph">
+<p>resultado_7.jpg</p>
+</div>
+<div class="paragraph">
+<p>resultado_8.jpg</p>
+</div>
+<div class="paragraph">
+<p>resultado_9.jpg</p>
+</div>
+<div class="paragraph">
+<p>resultado_10.jpg</p>
+</div>
+</div>
+<div id="footer">
+<div id="footer-text">
+Last updated 2026-12-12 22:59:23 -0300
+</div>
+</div>
+</body>
+</html>
