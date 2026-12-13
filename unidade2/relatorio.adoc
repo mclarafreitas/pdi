@@ -1,0 +1,1281 @@
+= Relatório de Processamento Digital de Imagens
+:toc:
+:toclevels: 3
+:sectnums:
+
+== Capítulo 16
+
+=== Análise do espectro de magnitude de uma imagem senoidal
+
+==== 1. Comparação do espectro de magnitude com o valor teórico
+
+Inicialmente, foi utilizada a imagem senoidal de 256 × 256 pixels
+apresentada na Figura 42 do tutorial. A imagem possui 8 períodos na
+direção horizontal, com amplitude 127 e valor médio 128.
+
+Teoricamente, a Transformada de Fourier de uma senoide apresenta dois
+picos simétricos, correspondentes às frequências positiva e negativa da
+função. Como a imagem também possui um valor médio diferente de zero,
+existe uma componente de frequência zero (DC), localizada no centro do
+espectro após a aplicação da função `swapQuadrants()`.
+
+Considerando os 8 períodos distribuídos em 256 pixels, os picos das
+frequências positiva e negativa devem aparecer nas posições (120, 128) e
+(136, 128), respectivamente, enquanto a componente DC fica na posição
+(128, 128).
+
+Na primeira execução, utilizando a imagem PNG, foi possível observar os
+componentes principais da transformada. Entretanto, o resultado
+apresenta diferenças em relação ao comportamento teórico devido à
+representação dos pixels em 8 bits, que provoca perda de precisão nos
+valores originais da senoide.
+
+==== 2. Adaptação do programa dft.cpp para leitura do arquivo YAML
+
+Para realizar uma comparação mais precisa, o programa `dft.cpp` foi
+modificado utilizando como referência o programa `filestorage.cpp`.
+
+A principal alteração foi substituir a leitura da imagem por meio da
+função `imread()` pela leitura da matriz armazenada no arquivo YAML,
+utilizando a classe `cv::FileStorage`.
+
+O arquivo `senoide-256.yml` contém a matriz original de 256 × 256 pixels
+armazenada no formato de ponto flutuante de 32 bits (`CV_32F`). Dessa
+maneira, os valores da senoide são preservados sem a conversão para
+inteiros de 8 bits.
+
+==== Código-fonte: dft.cpp
+
+[source,cpp]
+----
+
+#include <iostream>
+
+#include <opencv2/opencv.hpp>
+
+#include <vector>
+
+void swapQuadrants(cv::Mat& image) {
+
+  cv::Mat tmp, A, B, C, D;
+
+  image = image(cv::Rect(0, 0, image.cols & -2,
+
+  image.rows & -2));
+
+  int centerX = image.cols / 2;
+
+  int centerY = image.rows / 2;
+
+  A = image(cv::Rect(0, 0, centerX, centerY));
+
+  B = image(cv::Rect(centerX, 0, centerX, centerY));
+
+  C = image(cv::Rect(0, centerY, centerX, centerY));
+
+  D = image(cv::Rect(centerX, centerY, centerX, centerY));
+
+  A.copyTo(tmp);
+
+  D.copyTo(A);
+
+  tmp.copyTo(D);
+
+  C.copyTo(tmp);
+
+  B.copyTo(C);
+
+  tmp.copyTo(B);
+
+}
+
+int main(int argc, char** argv) {
+
+  if (argc < 2) {
+
+  std::cout << "Uso:" << argv[0]
+
+  << " senoide-256.yml" << std::endl;
+
+  return EXIT_FAILURE;
+
+  }
+
+  cv::Mat image, padded, complexImage;
+
+  std::vector<cv::Mat> planos;
+
+  // Leitura da matriz armazenada no arquivo YAML
+
+  cv::FileStorage fs(argv[1], cv::FileStorage::READ);
+
+  if (!fs.isOpened()) {
+
+  std::cout << "Erro abrindo arquivo YAML:"
+
+  << argv[1] << std::endl;
+
+  return EXIT_FAILURE;
+
+  }
+
+  fs["mat"] >> image;
+
+  fs.release();
+
+  if (image.empty()) {
+
+  std::cout << "Erro lendo a matriz do arquivo YAML."
+
+  << std::endl;
+
+  return EXIT_FAILURE;
+
+  }
+
+  if (image.type() != CV_32FC1) {
+
+  std::cout << "A imagem precisa estar no formato CV_32FC1."
+
+  << std::endl;
+
+  return EXIT_FAILURE;
+
+  }
+
+  // Expansão da imagem para o tamanho ideal da DFT
+
+  int dft_M = cv::getOptimalDFTSize(image.rows);
+
+  int dft_N = cv::getOptimalDFTSize(image.cols);
+
+  cv::copyMakeBorder(
+
+  image, padded,
+
+  0, dft_M - image.rows,
+
+  0, dft_N - image.cols,
+
+  cv::BORDER_CONSTANT,
+
+  cv::Scalar::all(0)
+
+  );
+
+  // Preparação dos planos real e imaginário
+
+  planos.push_back(padded);
+
+  planos.push_back(cv::Mat::zeros(padded.size(), CV_32F));
+
+  // Combinação dos planos
+
+  cv::merge(planos, complexImage);
+
+  // Cálculo da DFT
+
+  cv::dft(complexImage, complexImage);
+
+  // Centralização do espectro
+
+  swapQuadrants(complexImage);
+
+  // Separação das partes real e imaginária
+
+  cv::split(complexImage, planos);
+
+  // Cálculo do espectro de magnitude
+
+  cv::Mat magn;
+
+  cv::magnitude(planos[0], planos[1], magn);
+
+  // Compressão logarítmica
+
+  magn += cv::Scalar::all(1);
+
+  cv::log(magn, magn);
+
+  // Normalização para visualização
+
+  cv::normalize(magn, magn, 0, 1, cv::NORM_MINMAX);
+
+  // Preparação da imagem original para exibição
+
+  cv::Mat displayImage;
+
+  cv::normalize(image, displayImage, 0, 255,
+
+  cv::NORM_MINMAX);
+
+  displayImage.convertTo(displayImage, CV_8U);
+
+  // Exibição dos resultados
+
+  cv::imshow("Imagem original", displayImage);
+
+  cv::imshow("Espectro de magnitude", magn);
+
+  cv::waitKey();
+
+  return EXIT_SUCCESS;
+
+}
+
+----
+
+==== Compilação e execução
+
+O programa foi compilado utilizando o OpenCV instalado no sistema:
+
+[source,bash]
+----
+
+g++ dft.cpp -o dft pkg-config –cflags –libs opencv5
+
+----
+
+Em seguida, foi executado utilizando o arquivo YAML:
+
+[source,bash]
+----
+
+./dft senoide-256.yml
+
+----
+
+==== 3. Comparação do novo espectro com o valor teórico
+
+Após a modificação, o espectro de magnitude foi calculado novamente,
+agora utilizando diretamente os valores armazenados em ponto flutuante
+no arquivo YAML.
+
+O resultado apresenta os componentes de frequência esperados
+teoricamente: uma componente central, associada ao valor médio da
+imagem, e dois picos simétricos, correspondentes às frequências positiva
+e negativa da senoide.
+
+Em comparação com o resultado obtido utilizando a imagem PNG, a
+utilização do arquivo YAML reduz as alterações provocadas pela
+quantização dos pixels, proporcionando um espectro mais próximo do
+comportamento teórico.
+
+==== 4. Análise das diferenças entre os resultados
+
+A principal diferença entre os dois resultados está na precisão dos
+dados utilizados no cálculo da Transformada de Fourier.
+
+A imagem PNG utiliza 8 bits por pixel, representando os valores por
+números inteiros entre 0 e 255. Durante a conversão dos valores
+originais da senoide para esse formato, ocorrem arredondamentos, que
+introduzem pequenas alterações nos valores dos pixels.
+
+Essas alterações podem gerar componentes adicionais no espectro de
+frequência, afastando o resultado do comportamento ideal.
+
+Já o arquivo YAML armazena os valores em ponto flutuante de 32 bits
+(`CV_32F`), preservando melhor os valores originais da senoide e
+reduzindo os erros provocados pela quantização.
+
+Portanto, o espectro calculado a partir do YAML fica mais próximo do
+valor teórico porque utiliza dados com maior precisão, reduzindo as
+alterações introduzidas pela conversão da imagem para 8 bits.
+
+**Resultado imagem**
+
+image::senoide-256.png[align="center",width=75%]
+
+== Capítulo 17
+
+=== Implementação do Filtro Homomórfico
+
+==== 1. Objetivo
+
+Implementar um filtro homomórfico utilizando como referência o programa
+`dftfilter.cpp`, com o objetivo de melhorar imagens que apresentam
+iluminação irregular. Para isso, foi utilizada uma imagem em tons de
+cinza, realizando o processamento no domínio da frequência por meio da
+Transformada Discreta de Fourier (DFT).
+
+==== 2. Fundamentação teórica
+
+O filtro homomórfico é uma técnica de processamento digital de imagens
+utilizada para corrigir problemas de iluminação não uniforme. Seu
+funcionamento considera que uma imagem pode ser representada pelo
+produto de duas componentes: iluminação e refletância.
+
+\[
+
+f(x,y)=i(x,y)r(x,y)
+
+\]
+
+Onde:
+
+- \(f(x,y)\) representa a imagem observada;
+
+- \(i(x,y)\) representa a componente de iluminação;
+
+- \(r(x,y)\) representa a componente de refletância, responsável pelos
+detalhes e características dos objetos.
+
+Como a iluminação geralmente apresenta variações lentas, ela está
+associada predominantemente às baixas frequências. Já os detalhes e as
+transições de intensidade estão relacionados às altas frequências.
+
+Para separar essas componentes, inicialmente é aplicado o logaritmo
+natural à imagem, transformando a multiplicação em uma soma:
+
+\[
+
+(f(x,y))=(i(x,y))+(r(x,y))
+
+\]
+
+Em seguida, é calculada a Transformada Discreta de Fourier, permitindo
+aplicar um filtro no domínio da frequência.
+
+A função de transferência utilizada é:
+
+\[
+
+H(u,v)=(_H-_L)
+
++_L
+
+\]
+
+Onde:
+
+- \(_L\) controla a atenuação das baixas frequências;
+
+- \(_H\) controla o realce das altas frequências;
+
+- \(D(u,v)\) representa a distância entre a frequência analisada e a
+origem do espectro;
+
+- \(D_0\) determina a frequência de corte;
+
+- \(c\) controla a velocidade de transição do filtro.
+
+Após a filtragem, é calculada a transformada inversa e aplicada a função
+exponencial, recuperando a imagem no domínio espacial.
+
+==== 3. Desenvolvimento
+
+A implementação foi realizada em C++ utilizando a biblioteca OpenCV,
+tendo como referência o programa `dftfilter.cpp`.
+
+Inicialmente, a imagem é carregada em tons de cinza e convertida para o
+formato `CV_32F`. Em seguida, é aplicado o logaritmo natural,
+adicionando-se 1 aos pixels para evitar problemas com valores iguais a
+zero.
+
+A imagem é então expandida para dimensões adequadas à execução da DFT,
+utilizando preenchimento por replicação das bordas. São criados dois
+planos, um para a parte real e outro para a parte imaginária, que são
+combinados para formar a matriz complexa.
+
+Após calcular a DFT, os quadrantes do espectro são reorganizados para
+posicionar a origem no centro da imagem. Em seguida, é construído o
+filtro homomórfico e realizada a multiplicação entre o espectro da
+imagem e a função de transferência.
+
+Por fim, os quadrantes são reorganizados novamente, a transformada
+inversa é calculada e a função exponencial é aplicada para recuperar a
+imagem original. O resultado é normalizado para o intervalo de 0 a 255 e
+convertido para o formato de imagem de 8 bits.
+
+==== 4. Código implementado
+
+O programa desenvolvido foi denominado `homomorphic.cpp`.
+
+[source,cpp]
+----
+
+#include <iostream>
+
+#include <vector>
+
+#include <cmath>
+
+#include <cstdlib>
+
+#include <opencv2/opencv.hpp>
+
+using namespace cv;
+
+using namespace std;
+
+// Centraliza ou descentraliza os quadrantes da DFT
+
+void swapQuadrants(Mat& image) {
+
+  Mat tmp, A, B, C, D;
+
+  image = image(Rect(0, 0,
+
+  image.cols & -2,
+
+  image.rows & -2));
+
+  int centerX = image.cols / 2;
+
+  int centerY = image.rows / 2;
+
+  A = image(Rect(0, 0, centerX, centerY));
+
+  B = image(Rect(centerX, 0, centerX, centerY));
+
+  C = image(Rect(0, centerY, centerX, centerY));
+
+  D = image(Rect(centerX, centerY, centerX, centerY));
+
+  A.copyTo(tmp);
+
+  D.copyTo(A);
+
+  tmp.copyTo(D);
+
+  C.copyTo(tmp);
+
+  B.copyTo(C);
+
+  tmp.copyTo(B);
+
+}
+
+// Cria o filtro homomorfico
+
+void makeHomomorphicFilter(
+
+  const Mat& image,
+
+  Mat& filter,
+
+  float gammaL,
+
+  float gammaH,
+
+  float D0,
+
+  float c
+
+) {
+
+  Mat H(image.size(), CV_32F);
+
+  int centerX = image.cols / 2;
+
+  int centerY = image.rows / 2;
+
+  for (int i = 0; i < image.rows; i++) {
+
+  for (int j = 0; j < image.cols; j++) {
+
+  float D2 = pow(i - centerY, 2) +
+
+  pow(j - centerX, 2);
+
+  H.at<float>(i, j) =
+
+  (gammaH - gammaL) *
+
+  (1.0f - exp(-c * D2 / (D0 * D0)))
+
+  + gammaL;
+
+  }
+
+  }
+
+  Mat planes[] = {
+
+  H,
+
+  Mat::zeros(H.size(), CV_32F)
+
+  };
+
+  merge(planes, 2, filter);
+
+}
+
+int main(int argc, char** argv) {
+
+  if (argc < 2) {
+
+  cout << "Uso: ./homomorphic imagem.png" << endl;
+
+  return EXIT_FAILURE;
+
+  }
+
+  Mat image, floatImage, logImage;
+
+  Mat padded, complexImage;
+
+  vector<Mat> planes;
+
+  // Leitura da imagem em tons de cinza
+
+  image = imread(argv[1], IMREAD_GRAYSCALE);
+
+  if (image.empty()) {
+
+  cout << "Erro abrindo imagem:"
+
+  << argv[1] << endl;
+
+  return EXIT_FAILURE;
+
+  }
+
+  // Conversao para ponto flutuante
+
+  image.convertTo(floatImage, CV_32F);
+
+  // Aplicacao do logaritmo
+
+  logImage = floatImage + 1.0f;
+
+  log(logImage, logImage);
+
+  // Calcula o tamanho ideal para a DFT
+
+  int dft_M = getOptimalDFTSize(image.rows);
+
+  int dft_N = getOptimalDFTSize(image.cols);
+
+  // Expande a imagem por replicacao das bordas
+
+  copyMakeBorder(
+
+  logImage,
+
+  padded,
+
+  0, dft_M - logImage.rows,
+
+  0, dft_N - logImage.cols,
+
+  BORDER_REPLICATE
+
+  );
+
+  // Prepara os planos real e imaginario
+
+  planes.push_back(padded);
+
+  planes.push_back(
+
+  Mat::zeros(padded.size(), CV_32F)
+
+  );
+
+  merge(planes, complexImage);
+
+  // Calcula a DFT
+
+  dft(complexImage, complexImage);
+
+  // Centraliza o espectro
+
+  swapQuadrants(complexImage);
+
+  // Parametros do filtro homomorfico
+
+  float gammaL = 0.9f;
+
+  float gammaH = 1.5f;
+
+  float D0 = 40.0f;
+
+  float c = 1.0f;
+
+  // Cria e aplica o filtro
+
+  Mat filter;
+
+  makeHomomorphicFilter(
+
+  complexImage,
+
+  filter,
+
+  gammaL,
+
+  gammaH,
+
+  D0,
+
+  c
+
+  );
+
+  mulSpectrums(
+
+  complexImage,
+
+  filter,
+
+  complexImage,
+
+  0
+
+  );
+
+  // Descentraliza o espectro
+
+  swapQuadrants(complexImage);
+
+  // Calcula a DFT inversa
+
+  idft(
+
+  complexImage,
+
+  complexImage,
+
+  DFT_SCALE | DFT_REAL_OUTPUT
+
+  );
+
+  // Recorta a imagem para o tamanho original
+
+  Mat result = complexImage(
+
+  Rect(0, 0, image.cols, image.rows)
+
+  ).clone();
+
+  // Aplica a exponencial inversa do logaritmo
+
+  exp(result, result);
+
+  result -= 1.0f;
+
+  // Normaliza para o intervalo de 0 a 255
+
+  normalize(
+
+  result,
+
+  result,
+
+  0,
+
+  255,
+
+  NORM_MINMAX
+
+  );
+
+  result.convertTo(result, CV_8U);
+
+  // Exibe e salva os resultados
+
+  imshow("Imagem Original", image);
+
+  imshow("Imagem com Filtro Homomorfico", result);
+
+  imwrite("resultado_homomorphic.png", result);
+
+  waitKey(0);
+
+  return EXIT_SUCCESS;
+
+}
+
+----
+
+==== 5. Experimento e ajuste dos parâmetros
+
+Para testar o filtro, foi utilizada uma imagem de um ambiente interno,
+em tons de cinza, que apresenta regiões com diferentes intensidades de
+iluminação. A cena possui áreas mais claras, principalmente nas paredes,
+e regiões mais escuras nos cantos, no piso e em torno da janela.
+
+O objetivo foi avaliar a capacidade do filtro homomórfico de reduzir as
+variações de iluminação, preservando os detalhes presentes na imagem.
+
+Foram ajustados os parâmetros da função de transferência para obter um
+resultado satisfatório. A configuração utilizada no último teste foi:
+
+|===
+|Parâmetro |Valor
+
+|γL |0,9
+
+|γH |1,5
+
+|D0 |40
+
+|c |1,0
+|===
+
+O valor de \(_L=0,9\) proporciona uma atenuação moderada das baixas
+frequências, enquanto \(_H=1,5\) permite um realce moderado das altas
+frequências. O parâmetro \(D_0=40\) define a frequência de corte
+utilizada, e \(c=1,0\) controla a transição entre as frequências.
+
+==== 6. Resultados
+
+A Figura 1 apresenta a imagem original utilizada no experimento,
+enquanto a Figura 2 apresenta o resultado após a aplicação do filtro
+homomórfico.
+
+==== Figura 1 – Imagem original em tons de cinza.
+
+_[Inserir captura da janela "`Imagem Original`".]_
+
+==== Figura 2 – Imagem após a aplicação do filtro homomórfico.
+
+_[Inserir captura da janela "`Imagem com Filtro Homomorfico`".]_
+
+Ao comparar os resultados, observa-se que o filtro modifica a
+distribuição de intensidade da imagem, proporcionando uma alteração no
+contraste e na iluminação das diferentes regiões da cena.
+
+A imagem processada preserva as principais estruturas e características
+da cena, como a janela, as paredes, o radiador e a porta. Entretanto,
+ainda existem regiões escuras, principalmente nos cantos e no piso.
+
+Os resultados demonstram que o filtro homomórfico permite controlar a
+contribuição das baixas e altas frequências, sendo possível ajustar sua
+intensidade de acordo com as características da imagem.
+
+==== 7. Conclusão
+
+A atividade permitiu implementar e testar o filtro homomórfico
+utilizando a Transformada Discreta de Fourier e a biblioteca OpenCV.
+
+O processamento foi realizado por meio da aplicação do logaritmo,
+transformação para o domínio da frequência, filtragem, transformação
+inversa e aplicação da função exponencial.
+
+Os ajustes dos parâmetros permitiram controlar a atenuação das
+componentes de baixa frequência e o realce das componentes de alta
+frequência. Com isso, foi possível modificar a distribuição de
+iluminação e o contraste da imagem, preservando suas principais
+características.
+
+Conclui-se que o filtro homomórfico é uma ferramenta útil para o
+processamento de imagens com iluminação irregular, permitindo ajustar a
+resposta em frequência para obter resultados adequados às
+características da cena.
+
+**Imagem saida**
+
+image::resultado_homomorphic.png[align="center",width=75%]
+
+== Capítulo 18
+
+Foi realizada uma correção da iluminação da imagem sementes2.png
+utilizando a imagem original em conjunto com uma versão submetida ao
+filtro Gaussiano.
+
+Primeiramente, a imagem foi carregada em escala de cinza e submetida ao
+filtro Gaussiano, utilizando uma máscara de 51 × 51 pixels. A imagem
+suavizada foi utilizada como estimativa da iluminação do ambiente.
+
+Em seguida, foi realizada a divisão da imagem original pela imagem
+Gaussiana, corrigindo as variações de iluminação. Os valores foram
+normalizados para o intervalo de 0 a 255.
+
+Por fim, foi aplicada a limiarização automática pelo método de Otsu,
+utilizando THRESH_BINARY_INV, para destacar as sementes em relação ao
+fundo.
+
+**Código utilizado (threshold.cpp)**
+
+[source,cpp]
+----
+
+#include <iostream>
+
+#include <opencv2/opencv.hpp>
+
+int main(int argc, char** argv) {
+
+  cv::Mat image, gaussian, corrected, binary;
+
+  image = cv::imread(argv[1], cv::IMREAD_GRAYSCALE);
+
+  if (image.empty()) {
+
+  std::cout << "Imagem nao carregou corretamente";
+
+  return -1;
+
+  }
+
+  // Aplica filtro Gaussiano
+
+  cv::GaussianBlur(image, gaussian, cv::Size(51, 51), 0);
+
+  // Converte as imagens para ponto flutuante
+
+  cv::Mat originalFloat, gaussianFloat;
+
+  image.convertTo(originalFloat, CV_32F);
+
+  gaussian.convertTo(gaussianFloat, CV_32F);
+
+  // Corrige a iluminacao por divisao
+
+  cv::divide(originalFloat, gaussianFloat, corrected);
+
+  // Normaliza a imagem corrigida
+
+  cv::normalize(corrected, corrected, 0, 255,
+
+  cv::NORM_MINMAX);
+
+  corrected.convertTo(corrected, CV_8U);
+
+  // Aplica limiarizacao de Otsu
+
+  double limiar = cv::threshold(
+
+  corrected, binary, 0, 255,
+
+  cv::THRESH_BINARY_INV + cv::THRESH_OTSU
+
+  );
+
+  std::cout << "Limiar Otsu:" << limiar << std::endl;
+
+  // Exibe as imagens
+
+  cv::imshow("Original", image);
+
+  cv::imshow("Gaussiana", gaussian);
+
+  cv::imshow("Corrigida", corrected);
+
+  cv::imshow("Limiarizacao", binary);
+
+  // Salva os resultados
+
+  cv::imwrite("gaussiana.png", gaussian);
+
+  cv::imwrite("corrigida.png", corrected);
+
+  cv::imwrite("otsu_corrigida.png", binary);
+
+  cv::waitKey(0);
+
+  return 0;
+
+}
+
+----
+
+**Resultados**
+
+image::otsu.png[align="center",width=75%]
+
+image::corrigida.png[align="center",width=75%]
+
+image::otsu_corrigida.png[align="center",width=75%]
+
+image::gaussiana.png[align="center",width=75%]
+
+== Capítulo 19
+
+Foi desenvolvido o programa cannypoints.cpp, utilizando como referência
+os programas canny.cpp e pontilhismo.cpp.
+
+O objetivo foi melhorar a qualidade da imagem pontilhista por meio da
+utilização do algoritmo de Canny para detectar e destacar as bordas dos
+objetos.
+
+Inicialmente, a imagem escolhida foi carregada em escala de cinza e
+utilizada para gerar uma imagem pontilhista básica. Os pontos foram
+distribuídos em uma grade com espaçamento de 5 pixels, aplicando
+pequenas variações aleatórias nas posições para deixar o resultado mais
+natural. A intensidade de cada ponto foi definida de acordo com o nível
+de cinza da imagem original.
+
+Em seguida, foi aplicado um filtro Gaussiano para reduzir ruídos e
+facilitar a detecção das bordas. Depois, utilizamos o algoritmo de Canny
+com três pares de limiares: 40 e 120, 80 e 240, e 120 e 360.
+
+Para cada conjunto de bordas detectado, foram desenhados círculos nas
+posições correspondentes da imagem pontilhista, utilizando raios de 3, 2
+e 1 pixels, respectivamente. Esses pontos receberam tonalidades mais
+escuras para destacar os contornos.
+
+Com isso, foi possível combinar o pontilhismo tradicional com a detecção
+de bordas, produzindo uma imagem com melhor definição dos objetos e
+preservação dos detalhes.
+
+**Código utilizado – cannypoints.cpp**
+
+[source,cpp]
+----
+
+#include <iostream>
+
+#include <vector>
+
+#include <numeric>
+
+#include <algorithm>
+
+#include <random>
+
+#include <chrono>
+
+#include <opencv2/opencv.hpp>
+
+#define STEP 5
+
+#define JITTER 3
+
+#define RAIO 2
+
+int main(int argc, char** argv) {
+
+  if (argc < 2) {
+
+  std::cout << "Uso: ./cannypoints imagem.png" << std::endl;
+
+  return -1;
+
+  }
+
+  cv::Mat image, points, blurred, edges;
+
+  image = cv::imread(argv[1], cv::IMREAD_GRAYSCALE);
+
+  if (image.empty()) {
+
+  std::cout << "Nao foi possivel abrir a imagem." << std::endl;
+
+  return -1;
+
+  }
+
+  int width = image.cols;
+
+  int height = image.rows;
+
+  points = cv::Mat(height, width, CV_8U, cv::Scalar(255));
+
+  unsigned seed = std::chrono::system_clock::now()
+
+  .time_since_epoch().count();
+
+  std::mt19937 rng(seed);
+
+  std::vector<int> xrange;
+
+  std::vector<int> yrange;
+
+  for (int x = STEP / 2; x < height; x += STEP)
+
+  xrange.push_back(x);
+
+  for (int y = STEP / 2; y < width; y += STEP)
+
+  yrange.push_back(y);
+
+  std::uniform_int_distribution<int> jitter(-JITTER, JITTER);
+
+  // Pontilhismo tradicional
+
+  std::shuffle(xrange.begin(), xrange.end(), rng);
+
+  for (auto x : xrange) {
+
+  std::shuffle(yrange.begin(), yrange.end(), rng);
+
+  for (auto y : yrange) {
+
+  int px = x + jitter(rng);
+
+  int py = y + jitter(rng);
+
+  if (px >= 0 && px < height &&
+
+  py >= 0 && py < width) {
+
+  int gray = image.at<uchar>(px, py);
+
+  cv::circle(
+
+  points,
+
+  cv::Point(py, px),
+
+  RAIO,
+
+  cv::Scalar(gray),
+
+  cv::FILLED,
+
+  cv::LINE_AA
+
+  );
+
+  }
+
+  }
+
+  }
+
+  // Aplicacao do filtro Gaussiano
+
+  cv::GaussianBlur(image, blurred, cv::Size(5, 5), 1.0);
+
+  // Deteccao de bordas com Canny
+
+  int thresholds[][2] = {
+
+  {40, 120},
+
+  {80, 240},
+
+  {120, 360}
+
+  };
+
+  int radii[] = {3, 2, 1};
+
+  for (int i = 0; i < 3; i++) {
+
+  cv::Canny(
+
+  blurred,
+
+  edges,
+
+  thresholds[i][0],
+
+  thresholds[i][1]
+
+  );
+
+  for (int x = 0; x < height; x++) {
+
+  for (int y = 0; y < width; y++) {
+
+  if (edges.at<uchar>(x, y) > 0) {
+
+  int gray = image.at<uchar>(x, y);
+
+  gray = std::max(0, gray - 50);
+
+  cv::circle(
+
+  points,
+
+  cv::Point(y, x),
+
+  radii[i],
+
+  cv::Scalar(gray),
+
+  cv::FILLED,
+
+  cv::LINE_AA
+
+  );
+
+  }
+
+  }
+
+  }
+
+  }
+
+  // Salvamento e exibicao do resultado
+
+  cv::imwrite("cannypoints.jpg", points);
+
+  cv::imshow("Imagem original", image);
+
+  cv::imshow("Pontilhismo com Canny", points);
+
+  cv::waitKey(0);
+
+  return 0;
+
+}
+
+----
+
+**Imagem resultado**
+
+image::cannypoints.jpg[align="center",width=75%]
+
+== Capítulo 20
+
+Foi modificado o programa original kmeans.cpp para utilizar o parâmetro
+nRodadas = 1 e substituir a inicialização cv::KMEANS_PP_CENTERS por
+cv::KMEANS_RANDOM_CENTERS, fazendo com que os centros iniciais dos
+clusters fossem escolhidos aleatoriamente.
+
+O programa foi adaptado para executar o algoritmo dez vezes de forma
+independente, utilizando a mesma imagem de entrada e oito clusters. Em
+cada execução, o resultado da segmentação foi salvo em um arquivo
+diferente, permitindo comparar as dez imagens produzidas.
+
+**Código utilizado (kmeans_random.cpp):**
+
+[source,cpp]
+----
+
+#include <iostream>
+
+#include <cstdlib>
+
+#include <opencv2/opencv.hpp>
+
+int main(int argc, char** argv) {
+
+  int nClusters = 8;
+
+  int nRodadas = 1;
+
+  if (argc != 2) {
+
+  std::cout << "Uso: ./kmeans_random entrada.jpg";
+
+  return 0;
+
+  }
+
+  cv::Mat img = cv::imread(argv[1], cv::IMREAD_COLOR);
+
+  if (img.empty()) {
+
+  std::cout << "Erro ao carregar a imagem!";
+
+  return -1;
+
+  }
+
+  cv::Mat samples(img.rows * img.cols, 3, CV_32F);
+
+  for (int y = 0; y < img.rows; y++) {
+
+  for (int x = 0; x < img.cols; x++) {
+
+  for (int z = 0; z < 3; z++) {
+
+  samples.at<float>(y + x * img.rows, z) =
+
+  img.at<cv::Vec3b>(y, x)[z];
+
+  }
+
+  }
+
+  }
+
+  for (int rodada = 1; rodada <= 10; rodada++) {
+
+  cv::Mat rotulos, centros;
+
+  cv::kmeans(
+
+  samples,
+
+  nClusters,
+
+  rotulos,
+
+  cv::TermCriteria(
+
+  cv::TermCriteria::EPS | cv::TermCriteria::COUNT,
+
+  10000,
+
+  0.0001
+
+  ),
+
+  nRodadas,
+
+  cv::KMEANS_RANDOM_CENTERS,
+
+  centros
+
+  );
+
+  cv::Mat rotulada(img.size(), img.type());
+
+  for (int y = 0; y < img.rows; y++) {
+
+  for (int x = 0; x < img.cols; x++) {
+
+  int indice = rotulos.at<int>(y + x * img.rows, 0);
+
+  for (int z = 0; z < 3; z++) {
+
+  rotulada.at<cv::Vec3b>(y, x)[z] =
+
+  (uchar)centros.at<float>(indice, z);
+
+  }
+
+  }
+
+  }
+
+  std::string nomeArquivo =
+
+  "resultado_" + std::to_string(rodada) + ".jpg";
+
+  cv::imwrite(nomeArquivo, rotulada);
+
+  std::cout << "Rodada" << rodada
+
+  << " salva em " << nomeArquivo << std::endl;
+
+  }
+
+  return 0;
+
+}
+
+----
+
+Ao comparar as dez imagens geradas, podem ser observadas diferenças nas
+cores e nos agrupamentos dos pixels. Isso ocorre porque o
+KMEANS_RANDOM_CENTERS seleciona aleatoriamente os centros iniciais dos
+clusters em cada execução. Como o algoritmo depende desses centros para
+realizar a classificação dos pixels, diferentes inicializações podem
+levar a diferentes resultados finais.
+
+Além disso, como foi utilizado nRodadas = 1, cada execução realiza
+apenas uma tentativa, podendo convergir para diferentes mínimos locais.
+Portanto, as imagens podem apresentar diferenças significativas mesmo
+utilizando os mesmos parâmetros e a mesma imagem original.
+
+**Resultados das dez execuções**
+
+image::resultado_1.jpg[align="center",width=45%]
+
+image::resultado_2.jpg[align="center",width=45%]
+
+image::resultado_3.jpg[align="center",width=45%]
+
+image::resultado_4.jpg[align="center",width=45%]
+
+image::resultado_5.jpg[align="center",width=45%]
+
+image::resultado_6.jpg[align="center",width=45%]
+
+image::resultado_7.jpg[align="center",width=45%]
+
+image::resultado_8.jpg[align="center",width=45%]
+
+image::resultado_9.jpg[align="center",width=45%]
+
+image::resultado_10.jpg[align="center",width=45%]
